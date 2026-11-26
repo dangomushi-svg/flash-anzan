@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="フラッシュ暗算" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>フラッシュ暗算</title>
+  <script id="embeddedAbacusFont">
+    (function () {
+      var b64 = [
+        'd09GMgABAAAAAAmsAAoAAAAAEdgAAAliAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAVAqb',
+        'HJJaATYCJAMmCx4ABCAFgxIHgQQbwwyjol5vUizJPw9sY+pDIRYxFgT6Ynkh1jHkgVzpuDAY',
+        'Z1yERmLbDMInYhvaZsATlPyMh6dDff/uMgdOoIAmQCkVpEAlLHkIK9BSN81/OFc1izgzSdNd',
+        'bnLIZE/SAytABSTUWzT63Q/PLr/Da21Ox7m6QXcTq5H6oHC5llMFpDpvC6SBhGmFq+34VpjK',
+        'O/vnOptNLvnnwANSiY/m1BZR6LKcsLPq7vLp+knhizQCcnp2qm4MqkLNWLVntVznxMiWTChh',
+        'SY9Z0V9NXr1sNR7jAXBzBOuc9nQr1Ms85bUko0D13gnNmNIvL3n8ALjTVr4mKgOvS295zCdz',
+        'l7JnpWptKc//jPHUplGH/w/zL3/zxxfrPjfblLp5Sij5TZ24ipomO/PAhCOPhn/FydHaeHw+',
+        'uhca9XbcuWSCk4RpmLEumLS7CRjfivBuBb8r6J77HmL/TEqNXBijyB1FR/0uEbQMgJ9FlgL9',
+        'IitltrSBpH6qR0ISEhlnSJTbFuX4CGH9r4iK4YTJSbtVm8sxgaMmQMggYxamh4gu06wBQDQ+',
+        'k5DZ1VrjhUGCBHK1YDABfkiRozNgmJTI/xuYRy2bFY7ti2qTsva3867wgtMnYyJVCRhvMiUU',
+        'lQBINUqdKEcCqLUCpG3JLTSLYIumZZQTJFLklW7DMKbHMV6e0AilFACQJsqLE3QzpPgk7Sok',
+        'vDCqXMYJ18RZ/pQvlZvUMEBUTAJCp59ZgFhjqVnrt4EaQE5LxMmqeJMqSbHul5S4okIJfeac',
+        'L1dbqEa8F/N+W3IpPU3bXqhVAnimSZsPV8yFMS0YIyJUvdFXSVCVOEjQFQBSaxtErnbc6G4i',
+        'mE3h1K/BO1yxsZdRZdFMcGMSmCvMyT5OcDziaCpWNqtE0w0WvaBBIywA/F1x/CaaJ4Op3BAo',
+        'AtYppcripmsCCRpGrb1qUtpSI1XKGxkkzrraT5HAkFhcFWEqsjU2jzGA09hg0QtQjQkurKA/',
+        'nhJ80CoXRq0S8bOI/YAWCsQCinIbMO9FlmCiN7lGl/1NJzK2XJnVYEV2/fAkJ43Bc1YBSqWp',
+        'NMF003ikWZHMIKE0HZ0qOxR/l8pNSqnR8fYWAajlp3e2Lp+bxrM1F8v/gBQdNuK66fjTOEIs',
+        'j5WHdN9NyQujHHzsWhulVCcoeCmUsZ9nNQZUqrVst0r9t4zSJh7vwP9CsiRgUYFUyXDWlVJ0',
+        'wqTrl0qlAL60v6zzmWQFrqOUKG+spipXiurrVD8JjmsmryykOK/LlONOtWk8tW7ZdqYTmyQK',
+        'pQWTpcTgILTIsyRQCm8AW0iVdsgmZOuUYgvadQAV0DC1aeF1NTjtSGaRMs2VRuxsXbXGDmVp',
+        'MigQgfEt2n+lovM3tdCsMpK9Jte7Ccj/SbwNgeecY5DINh3zDZk1kiIT2VpFun1CzKyfDtx0',
+        '1L/N7vFDLjAPhCsISlwPI4jCXSr3tDAjGX09hvQZaVzunneCjg831yqPnLn148+VlY1knVBl',
+        'hXipJumWBTAXDi6GCOtvK6g4RaIkViteIoVJEnb5ZpryCOp+Enp/zJoPkRSR8LQ3MFdykqAw',
+        'z3guPcKmTBpsxrdnbL887N8nJWXHS9n5wH28nc6mcsHy78OAu7trBOT0MMkHPnVs5SWVLMkZ',
+        'M2OkXbJdsu+/u3cpVzszY8zjh+EewFUyMz/jw+OCurp8ucfVR7Tvz0RUoG9Mum0fvvyAhQ+G',
+        'NzyMT07GCZ8Ns0w5yyg0wcCwS5W/7eIhu/8dHfHx8nfaorT80LrbqeUZ9mFTl20bOjRCT7n0',
+        'MeT0Ic6q+TTnfOlRPRcaNuXTmUUPCzlXkaYxND1ijToiHYBJtk6UDU1vd0htWNrtWiFD3KWm',
+        'jm+QByNWHjsay2UbZ9449vbckVSKUOrptqHzsmcSuMuyZ8823x9tiVh04OBXaLTs4jyJhHDo',
+        'j9SXk0KrVsNzLnzaQPx9F5/EIUQ7GNrzfCoFTpy2Ge85EkaKhgFN/fMTqzcdgme3RlhY0NyJ',
+        'Bxr7ND87urur8yj6CRMOHaboE9/zUYIVfOU+TGnhXRRBykCm2LoQkJmZAFA0gBfU0xT3I/2Q',
+        'TlnbsupX6h3LWJN4FjWLJuIePIDrLUS5rHjbZBUJq3vUvbnqGAj9xsEHHPxSKxUvDIS0i25F',
+        'e6R8Murr9ztIAQC9cWKK0hzdmQwklhdQDGliKnFFkKHDQswzTcleTC22ULMavMxvLUVIZZIg',
+        'yvnz5+F6Loq0+P2rIKmDPYj4ETdSSyawyOk5FS4yulaf1L4DrRm7t+Ei7MVpmMypAeD+v3FQ',
+        '8VvzEp4Q446pmmSPHK9sBojM8xoWTr5wMb/+wsHupGHDoKEThApgAr7Q4fJY9vjB1j6vb1b1',
+        'Ea+TAobU1SWoJqfzE65C+vslq1ojXLNcs+Y8UD+/lJBQ3MuHhIdPWevkX3dv/IHUXYyPeXpG',
+        'WM8eWBqBZr3luGBZiMQpUiZNGVQqk5oMzdiUUN8mn6ZpV0z6slziLup4xHixVka7GWvm2+TT',
+        'HGr9daXIJdK0tU5dgol4VnCFqrts3Yr4ZKakmkAGb5vKkLwk/bPzM3Vjnb7wJZ5ndm8+Ak1J',
+        '61VWhijppvCSkiVbFTxrsv1QImYf3gsB0cgO2FWug2Hy4AK6tjglSSXGu6pTQqsc3rIYQdIY',
+        'djKgI5/D+LKx6d4a5/h0Ag+fZK5euWL6ckyotzG4yV+4aFoaGalWM0xCTh7ScnfzCuDJg9AY',
+        '44743kDowfOksC3mb+9vOlPI7SLNQyyCVdL0jJocVdCJnbu8RWBY2amfKYMHlq0/x5O+Nb41',
+        'jon2iSLLuFRpYZ0RKpVwmmdtd88hISaBqjY8c0tVdzUuMG/hv1Prutzb+0cvplcYoaKsHW62',
+        'Svm5mL4pz/Kofldb3NKq9x1D36+IqD6DeHLocLqeye/xsHwznk9Fjex5oCgrhUXV/s/ZutWJ',
+        'L53BglwFeQZFFhyqtc+JUqFRi0X2mq2+qWdEkB5wq4+9dfAGPwsDhZc/UKFYoIlTgY6wZt6V',
+        '+IA6w5qxnrAYBhwijgNO5S4DLgUfAm7SX+7JJ/6FJ46MfV1f/uPPPi5RVY5UOTuqHzHm5HcC',
+        'UYbb/s2+YYRLFCpciCr5GpVJUKxUM3eg5hwHwEypfzZ9kLo3c57C8AZxrFytGgWzEh7R6QKF',
+        'jPzgZpn6RRUVD2HUaNGJbvSiH4MYxqj7/yfjtQ8NdYZ6Q4Oh0dBkaDa0GFqVNg=='
+      ].join('');
+      var srcUrl = 'data:font/woff2;base64,' + b64;
+      var st = document.createElement('style');
+      st.textContent =
+        "@font-face{font-family:'ISGIFlash';src:url('" + srcUrl + "') format('woff2');font-weight:400;font-style:normal;font-display:block;}" +
+        "@font-face{font-family:'ISGIFlash';src:url('" + srcUrl + "') format('woff2');font-weight:700;font-style:normal;font-display:block;}";
+      document.head.appendChild(st);
+      if (window.FontFace && document.fonts) {
+        try {
+          var ff = new FontFace('ISGIFlash', "url('" + srcUrl + "') format('woff2')", { weight: '400', style: 'normal' });
+          ff.load().then(function (f) { document.fonts.add(f); }).catch(function () {});
+        } catch (e) {}
+      }
+    })();
+  </script>
+  <style id="appStyles">
+    :root {
+      --cream-bg: #FAF5E4;
+      --cream-ink: #111111;
+      --flash-green: #1AFF3D;
+      --correct-bg: #88F078;
+      --wrong-bg: #F46A6A;
+      --flash-font: 'ISGIFlash', 'Hiragino Sans', ui-monospace, monospace;
+      --wheel-item-h: 56px;
+      --wheel-pad-v: 168px;
+      --wheel-total-h: 392px;
+    }
+
+    *, ::before, ::after {
+      box-sizing: border-box;
+      border: 0 solid #e5e5e5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      position: fixed;
+      inset: 0;
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--cream-ink);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    h1, h2 { margin: 0; }
+    .hidden { display: none !important; }
+
+    .screen-select, .screen-input, .screen-result {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      padding: max(2.8vh, env(safe-area-inset-top, 14px)) max(4vw, env(safe-area-inset-right, 20px)) max(2.8vh, env(safe-area-inset-bottom, 14px)) max(4vw, env(safe-area-inset-left, 20px));
+    }
+
+    .screen-select {
+      background: var(--cream-bg);
+      color: var(--cream-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .screen-flash {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen-input {
+      background: var(--cream-bg);
+      color: var(--cream-ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2vh;
+    }
+
+    .screen-result {
+      color: var(--cream-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .abacus-digits, .abacus-digits .wheel-item {
+      font-family: var(--flash-font);
+      font-weight: normal;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+      line-height: 1.14;
+    }
+
+    .flash-digit-display {
+      color: var(--flash-green);
+      text-shadow: 0 0 10px rgba(26, 255, 61, 0.34), 0 0 26px rgba(26, 255, 61, 0.13);
+      line-height: 1.04;
+      white-space: nowrap;
+      text-align: center;
+      padding: 0 0.08em 0.05em 0.06em;
+    }
+
+    .select-main {
+      margin: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3vw;
+      width: 100%;
+      max-width: 1120px;
+    }
+
+    .col-header {
+      height: 6.8vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      margin-bottom: 0.8vh;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+    }
+
+    .wheel-stage {
+      position: relative;
+      height: var(--wheel-total-h);
+      width: 100%;
+      padding: 0 4px;
+      overflow: hidden;
+    }
+
+    .wheel-highlight-box {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      top: var(--wheel-pad-v);
+      height: var(--wheel-item-h);
+      border: 2.5px solid #1f2937;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wheel-col {
+      position: relative;
+      height: var(--wheel-total-h);
+      width: 100%;
+      overflow: hidden;
+      touch-action: none;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.72) 26%, #000 42%, #000 58%, rgba(0,0,0,0.72) 74%, rgba(0,0,0,0.25) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.72) 26%, #000 42%, #000 58%, rgba(0,0,0,0.72) 74%, rgba(0,0,0,0.25) 100%);
+      cursor: grab;
+    }
+
+    .wheel-col:active { cursor: grabbing; }
+
+    .wheel-item {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: var(--wheel-item-h);
+      line-height: var(--wheel-item-h);
+      text-align: center;
+      font-size: clamp(20px, 4.2vh, 37px);
+      font-weight: 500;
+      color: rgba(17, 17, 17, 0.50);
+      white-space: nowrap;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .wheel-item.is-selected {
+      color: #000000;
+      font-weight: 700;
+      font-size: clamp(23px, 5.0vh, 44px);
+    }
+
+    .abacus-digits .wheel-item, .abacus-digits .wheel-item.is-selected {
+      font-weight: normal;
+    }
+
+    .odo-fixed-symbol {
+      height: var(--wheel-total-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #000000;
+      pointer-events: none;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .step-jump-btn {
+      background: rgba(255, 255, 255, 0.90);
+      color: #111111;
+      border: 1.5px solid #475569;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 700;
+      box-shadow: 0 2px 0 rgba(17, 17, 17, 0.14);
+      white-space: nowrap;
+    }
+
+    .step-jump-btn:active { background: #e2e8f0; transform: translateY(1px); }
+    .step-jump-btn.is-active-preset { background: #1f2937; color: #ffffff; border-color: #111111; }
+
+    .action-corner-btn {
+      background: rgba(255, 255, 255, 0.95);
+      color: #111111;
+      border: 2.5px solid #1f2937;
+      border-radius: 14px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 rgba(17, 17, 17, 0.20);
+    }
+
+    .action-corner-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(17, 17, 17, 0.20); }
+
+    .abort-btn {
+      position: absolute;
+      top: max(4.25rem, calc(env(safe-area-inset-top, 0px) + 56px));
+      left: max(1rem, env(safe-area-inset-left, 16px));
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      color: #525252;
+      z-index: 20;
+    }
+
+    .abort-btn:hover { color: #d4d4d4; }
+
+    .tenkey-grid {
+      width: 100%;
+      max-width: 920px;
+      flex: 1 1 0%;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: 1.4vh;
+      margin: 0 auto;
+      padding-bottom: 0.5vh;
+    }
+
+    .tenkey-pad-btn {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      color: #111111;
+      border: 1.5px solid #94a3b8;
+      border-radius: 12px;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .tenkey-pad-btn.abacus-digits { font-weight: normal; }
+    .tenkey-pad-btn:active { background: #cbd5e1; transform: translateY(1px); }
+
+    .submit-btn {
+      grid-row: span 2 / span 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: #171717;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .submit-btn:hover { background: #262626; }
+    .submit-btn:active { transform: translateY(2px); }
+
+    .answer-box, .result-box {
+      background: #ffffff;
+      border: 2.5px solid #171717;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    @keyframes pulseCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .caret-bar {
+      width: 3px;
+      background: #2563eb;
+      margin-left: 4px;
+      flex-shrink: 0;
+      animation: pulseCaret 1.15s ease-in-out infinite;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--cream-bg);
+      color: var(--cream-ink);
+      border: 2px solid #262626;
+      border-radius: 16px;
+      max-width: 20rem;
+      width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    }
+
+    .review-list {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 20px;
+    }
+
+    .review-row + .review-row { border-top: 1px solid rgba(212, 212, 212, 0.85); }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: 難易度選択画面 -->
+  <section id="screenSelect" class="screen-select">
+    <div style="display:flex;align-items:center;justify-content:center;min-height:6vh;">
+      <h1 style="font-size:clamp(24px,5.2vh,46px);font-weight:700;letter-spacing:0.1em;">難易度選択</h1>
+    </div>
+
+    <div class="select-main">
+      <!-- 桁数 & 口数 + 口数クイックボタン -->
+      <div style="flex:2.3 1 0%;min-width:0;display:flex;flex-direction:column;">
+        <div class="col-header">
+          <div class="grid-2" style="padding:0 8px;font-weight:700;color:#404040;text-align:center;font-size:clamp(14px,2.5vh,22px);">
+            <span>桁数</span>
+            <span>口数</span>
+          </div>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="wheel-highlight-box"></div>
+          <div class="grid-2" style="position:relative;z-index:10;overflow:hidden;">
+            <div id="wheelDigits" class="wheel-col" aria-label="桁数の選択"></div>
+            <div id="wheelMouths" class="wheel-col" aria-label="口数の選択"></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:1.8vh;">
+          <div></div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 4px;">
+            <button id="jumpMouth10Btn" type="button" data-mouth-jump="10" class="step-jump-btn" style="font-size:clamp(13px,2.2vh,19px);">10口</button>
+            <button id="jumpMouth15Btn" type="button" data-mouth-jump="15" class="step-jump-btn is-active-preset" style="font-size:clamp(13px,2.2vh,19px);">15口</button>
+            <button id="jumpMouth30Btn" type="button" data-mouth-jump="30" class="step-jump-btn" style="font-size:clamp(13px,2.2vh,19px);">30口</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 秒数オドメーター -->
+      <div style="flex:2.8 1 0%;min-width:0;display:flex;flex-direction:column;">
+        <div class="col-header" style="align-items:center;">
+          <span id="timeColumnTitle" style="font-weight:700;color:#404040;font-size:clamp(14px,2.5vh,22px);">表示時間（合計）</span>
+          <div style="display:flex;align-items:center;width:100%;padding:0 12px;color:#737373;font-weight:600;text-align:center;font-size:clamp(10px,1.7vh,14px);">
+            <span style="flex:1.2 1 0%;">整数</span>
+            <span style="width:1.25rem;"></span>
+            <span style="flex:1 1 0%;">小数第1</span>
+            <span style="flex:1 1 0%;">小数第2</span>
+            <span style="width:2rem;"></span>
+          </div>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="wheel-highlight-box"></div>
+          <div style="display:flex;align-items:center;width:100%;position:relative;z-index:10;overflow:hidden;padding:0 8px;">
+            <div id="wheelSecInt" class="wheel-col abacus-digits" style="flex:1.2 1 0%;" aria-label="秒数の整数部"></div>
+            <div class="odo-fixed-symbol abacus-digits" style="width:1.25rem;font-size:clamp(26px,5.2vh,46px);">.</div>
+            <div id="wheelSecD1" class="wheel-col abacus-digits" style="flex:1 1 0%;" aria-label="秒数の小数第一位"></div>
+            <div id="wheelSecD2" class="wheel-col abacus-digits" style="flex:1 1 0%;" aria-label="秒数の小数第二位"></div>
+            <div class="odo-fixed-symbol" style="width:2rem;padding-right:4px;font-size:clamp(17px,3.5vh,30px);">秒</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;min-height:8vh;">
+      <div id="selectedSummaryLabel" style="font-weight:700;color:#262626;text-align:center;font-size:clamp(15px,2.7vh,24px);">
+        3ケタ ・ 15口 ・ 合計 3.00秒
+      </div>
+      <button id="startFlashBtn" type="button" class="action-corner-btn" style="position:absolute;right:0;bottom:0;padding:1.6vh 3.8vw;font-size:clamp(18px,3.4vh,30px);">
+        スタート
+      </button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: カウントダウン＆フラッシュ表示画面 -->
+  <section id="screenFlash" class="screen-flash hidden">
+    <button id="abortFlashBtn" type="button" class="abort-btn">中断</button>
+    <div id="flashedNumberBox" class="abacus-digits flash-digit-display"></div>
+  </section>
+
+  <!-- SCREEN 3: 解答入力画面 -->
+  <section id="screenInput" class="screen-input hidden">
+    <div style="width:100%;max-width:900px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:1.4vh;">
+      <div style="font-weight:700;letter-spacing:0.025em;text-align:center;font-size:clamp(20px,4vh,36px);">
+        答えを入力してください
+      </div>
+      <div class="answer-box" style="width:min(82vw,760px);height:clamp(60px,14vh,116px);padding:0 24px;justify-content:center;">
+        <span id="answerDisplay" class="abacus-digits" style="font-size:clamp(34px,8.8vh,76px);letter-spacing:0.04em;"></span>
+        <span class="caret-bar" style="height:clamp(32px,8vh,68px);"></span>
+      </div>
+    </div>
+
+    <div id="tenkeyContainer" class="tenkey-grid">
+      <button id="keyBtn1" type="button" data-key="1" class="tenkey-pad-btn abacus-digits" style="font-size:clamp(26px,6.2vh,52px);">1</button>
+      <button id="keyBtn2" type="button" data-key="2" class="tenkey-pad-btn abacus-digits" style="font-size:clamp(26px,6.2vh,52px);">2</button>
+      <button id="keyBtn3" type="button" data-key="3" class="tenkey-pad-btn abacus-digits" style="font-size:clamp(26px,6.2vh,52px);">3</button>
+      <button id="keyBtnBack" type="button" data-key="BACK" class="tenkey-pad-btn" style="color:#262626;font-size:clamp(16px,3.2vh,28px);">1字消す</button>
+
+      <button id="keyBtn4" type="button" data-key="4" class="tenkey-pad-btn abacus-digits" style="font-size:clamp(26px,6.2vh,52px);">4</button>
+      <button id="keyBtn5" type="button" data-key="5" class="tenkey-pad-btn abacus-digits" style="font-size:clamp(26px,6.2vh,52px);">5</button>
+      <button id="keyBtn6" type="button" data-key="6" class="tenkey-pad-btn abacus-digits" style="font-size:clamp(26px,6.2vh,52px);">6</button>
+      <button id="keyBtnClear" type="button" data-key="CLEAR" class="tenkey-pad-btn" style="color:#262626;font-size:clamp(16px,3.2vh,28px);">クリア</button>
+
+      <button id="keyBtn7" type="button" data-key="7" class="tenkey-pad-btn abacus-digits" style="font-size:clamp(26px,6.2vh,52px);">7</button>
+      <button id="keyBtn8" type="button" data-key="8" class="tenkey-pad-btn abacus-digits" style="font-size:clamp(26px,6.2vh,52px);">8</button>
+      <button id="keyBtn9" type="button" data-key="9" class="tenkey-pad-btn abacus-digits" style="font-size:clamp(26px,6.2vh,52px);">9</button>
+      <button id="keyBtnSubmit" type="button" data-key="SUBMIT" class="submit-btn" style="font-size:clamp(20px,4.2vh,36px);">決定</button>
+
+      <button id="keyBtn0" type="button" data-key="0" class="tenkey-pad-btn abacus-digits" style="grid-column:span 2 / span 2;font-size:clamp(26px,6.2vh,52px);">0</button>
+      <button id="keyBtn00" type="button" data-key="00" class="tenkey-pad-btn abacus-digits" style="font-size:clamp(24px,5.4vh,44px);">00</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: 正誤結果画面 -->
+  <section id="screenResult" class="screen-result hidden">
+    <button id="backToSelectBtn" type="button" class="action-corner-btn" style="position:absolute;top:max(3.5vh,env(safe-area-inset-top,16px));right:max(3.5vw,env(safe-area-inset-right,20px));padding:1.6vh 3vw;z-index:20;font-size:clamp(16px,3.1vh,28px);">
+      難易度変更
+    </button>
+
+    <div style="position:absolute;bottom:max(3.5vh,env(safe-area-inset-bottom,16px));right:max(3.5vw,env(safe-area-inset-right,20px));display:flex;align-items:center;gap:12px;z-index:20;">
+      <button id="replaySameProblemBtn" type="button" class="action-corner-btn" style="padding:1.6vh 2.4vw;font-size:clamp(16px,3.1vh,28px);">
+        同じ問題
+      </button>
+      <button id="retrySameDifficultyBtn" type="button" class="action-corner-btn" style="padding:1.6vh 3vw;font-size:clamp(16px,3.1vh,28px);">
+        再挑戦
+      </button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;width:min(60vw,700px);">
+      <div id="resultVerdictTitle" style="font-weight:700;letter-spacing:0.025em;font-size:clamp(28px,6.8vh,58px);">
+        正解です
+      </div>
+
+      <div class="result-box" style="width:100%;height:clamp(58px,14.5vh,118px);padding:0 28px;justify-content:space-between;">
+        <span style="font-weight:700;color:#737373;flex-shrink:0;margin-right:8px;font-size:clamp(14px,2.6vh,22px);">解答欄</span>
+        <span id="resultUserAnswer" class="abacus-digits" style="font-size:clamp(34px,8.8vh,76px);letter-spacing:0.04em;text-align:right;"></span>
+      </div>
+
+      <div class="result-box" style="width:100%;height:clamp(58px,14.5vh,118px);padding:0 28px;justify-content:space-between;background:rgba(255,255,255,0.92);border-color:rgba(23,23,23,0.8);">
+        <span style="font-weight:700;color:#404040;flex-shrink:0;margin-right:8px;font-size:clamp(14px,2.6vh,22px);">正しい答え</span>
+        <span id="resultCorrectAnswer" class="abacus-digits" style="font-size:clamp(34px,8.8vh,76px);letter-spacing:0.04em;text-align:right;"></span>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;margin-top:4px;font-weight:700;color:rgba(23,23,23,0.85);font-size:clamp(13px,2.3vh,20px);">
+        <span id="resultTimingNote">設定合計 3.00秒 / 実測合計 3.000秒</span>
+        <button id="openReviewModalBtn" type="button" style="text-decoration:underline;text-underline-offset:3px;">
+          出題数字を確認
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: 出題数字の確認（数字のみ表示） -->
+  <div id="reviewModal" class="modal-backdrop hidden">
+    <div id="reviewModalCard" class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d4d4d4;padding-bottom:8px;margin-bottom:8px;">
+        <h2 style="font-size:1rem;font-weight:700;">出題数字</h2>
+        <button id="closeReviewModalBtn" type="button" style="padding:4px 12px;border-radius:8px;background:#171717;color:#ffffff;font-size:0.75rem;font-weight:700;">
+          閉じる
+        </button>
+      </div>
+      <div id="reviewSequenceList" class="review-list"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 起動時に内蔵フォントを即時デコード登録し、初回表示から確実に適用する
+      if (document.fonts && document.fonts.load) {
+        try { document.fonts.load('400 48px "ISGIFlash"'); } catch (err) {}
+      }
+
+      var itemHeight = 56;
+      function computeWheelMetrics() {
+        var vh = window.innerHeight || 720;
+        itemHeight = Math.max(36, Math.min(72, Math.round((vh * 0.52) / 7)));
+        var root = document.documentElement;
+        root.style.setProperty('--wheel-item-h', itemHeight + 'px');
+        root.style.setProperty('--wheel-pad-v', (itemHeight * 3) + 'px');
+        root.style.setProperty('--wheel-total-h', (itemHeight * 7) + 'px');
+      }
+      computeWheelMetrics();
+
+      var DIGIT_OPTIONS = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+      var MOUTH_OPTIONS = [];
+      for (var mVal = 5; mVal <= 30; mVal++) MOUTH_OPTIONS.push(mVal);
+      MOUTH_OPTIONS.push(50, 100);
+
+      var state = {
+        phase: 'select',
+        digits: 3,
+        mouths: 15,
+        timeMode: 'total',
+        totalCenti: 300,
+        intervalCenti: 30,
+        onRatio: 0.45,
+        currentSequence: [],
+        expectedSum: 0,
+        answerStr: '',
+        lastSettingDesc: '設定合計 3.00秒',
+        lastMeasuredSec: '3.000',
+        rafId: null,
+        timerIds: []
+      };
+
+      // Audio Engine (参考動画の実測波形: 開始前 1024Hz 504ms×2 / 数字ごと 512.8Hz+1538.4Hz 64ms)
+      var audioCtx = null;
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (err) { audioCtx = null; }
+        return audioCtx;
+      }
+
+      function playCountdownCueBeep() {
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          var now = ctx.currentTime, dur = 0.504;
+          var osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1024, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.24, now + 0.004);
+          gain.gain.setValueAtTime(0.24, now + dur - 0.006);
+          gain.gain.linearRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.008);
+        } catch (err) {}
+      }
+
+      var lastFlashPopMs = 0;
+      function playFlashNumberPop(pitchMs) {
+        var nowPerf = performance.now();
+        if (nowPerf - lastFlashPopMs < 18) return;
+        lastFlashPopMs = nowPerf;
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          var now = ctx.currentTime;
+          var dur = pitchMs ? Math.min(0.064, Math.max(0.024, (pitchMs * 0.72) / 1000)) : 0.064;
+          var osc1 = ctx.createOscillator(), osc3 = ctx.createOscillator();
+          var g3 = ctx.createGain(), master = ctx.createGain();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(512.8, now);
+          osc3.type = 'sine';
+          osc3.frequency.setValueAtTime(1538.4, now);
+          g3.gain.setValueAtTime(0.143, now);
+          master.gain.setValueAtTime(0.0001, now);
+          master.gain.linearRampToValueAtTime(0.23, now + 0.0025);
+          master.gain.setValueAtTime(0.23, now + dur - 0.004);
+          master.gain.linearRampToValueAtTime(0.0001, now + dur);
+          osc1.connect(master);
+          osc3.connect(g3);
+          g3.connect(master);
+          master.connect(ctx.destination);
+          osc1.start(now);
+          osc3.start(now);
+          osc1.stop(now + dur + 0.006);
+          osc3.stop(now + dur + 0.006);
+        } catch (err) {}
+      }
+
+      function playQuickSweep(type, f0, f1, dur, peak) {
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          var now = ctx.currentTime;
+          var osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f0, now);
+          osc.frequency.exponentialRampToValueAtTime(f1, now + dur);
+          gain.gain.setValueAtTime(peak, now);
+          gain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.004);
+        } catch (err) {}
+      }
+
+      var lastWheelTickTime = 0;
+      function playWheelTick() {
+        var nowMs = performance.now();
+        if (nowMs - lastWheelTickTime < 22) return;
+        lastWheelTickTime = nowMs;
+        playQuickSweep('sine', 1150, 320, 0.010, 0.04);
+      }
+
+      function playTapClick() {
+        playQuickSweep('triangle', 920, 240, 0.016, 0.075);
+      }
+
+      var el = {
+        screenSelect: document.getElementById('screenSelect'),
+        screenFlash: document.getElementById('screenFlash'),
+        screenInput: document.getElementById('screenInput'),
+        screenResult: document.getElementById('screenResult'),
+        timeColumnTitle: document.getElementById('timeColumnTitle'),
+        jumpMouth10Btn: document.getElementById('jumpMouth10Btn'),
+        jumpMouth15Btn: document.getElementById('jumpMouth15Btn'),
+        jumpMouth30Btn: document.getElementById('jumpMouth30Btn'),
+        wheelDigits: document.getElementById('wheelDigits'),
+        wheelMouths: document.getElementById('wheelMouths'),
+        wheelSecInt: document.getElementById('wheelSecInt'),
+        wheelSecD1: document.getElementById('wheelSecD1'),
+        wheelSecD2: document.getElementById('wheelSecD2'),
+        selectedSummaryLabel: document.getElementById('selectedSummaryLabel'),
+        startFlashBtn: document.getElementById('startFlashBtn'),
+        abortFlashBtn: document.getElementById('abortFlashBtn'),
+        flashedNumberBox: document.getElementById('flashedNumberBox'),
+        answerDisplay: document.getElementById('answerDisplay'),
+        tenkeyContainer: document.getElementById('tenkeyContainer'),
+        replaySameProblemBtn: document.getElementById('replaySameProblemBtn'),
+        retrySameDifficultyBtn: document.getElementById('retrySameDifficultyBtn'),
+        backToSelectBtn: document.getElementById('backToSelectBtn'),
+        resultVerdictTitle: document.getElementById('resultVerdictTitle'),
+        resultUserAnswer: document.getElementById('resultUserAnswer'),
+        resultCorrectAnswer: document.getElementById('resultCorrectAnswer'),
+        resultTimingNote: document.getElementById('resultTimingNote'),
+        openReviewModalBtn: document.getElementById('openReviewModalBtn'),
+        reviewModal: document.getElementById('reviewModal'),
+        closeReviewModalBtn: document.getElementById('closeReviewModalBtn'),
+        reviewSequenceList: document.getElementById('reviewSequenceList')
+      };
+
+      // 共通ドラムUIプール＆ポインタ／ホイール入力バインダ
+      function createDrumPool(container) {
+        var pool = [];
+        container.innerHTML = '';
+        for (var i = 0; i < 11; i++) {
+          var node = document.createElement('div');
+          node.className = 'wheel-item';
+          container.appendChild(node);
+          pool.push(node);
+        }
+        return pool;
+      }
+
+      function bindDrumGesture(container, opts) {
+        var pointerActive = false, activeId = null, lastY = 0, dragDist = 0, caught = false, samples = [];
+        var wheelAccum = 0, lastWheelMs = 0;
+
+        container.addEventListener('pointerdown', function (e) {
+          if (e.button !== undefined && e.button !== 0) return;
+          e.preventDefault();
+          ensureAudio();
+          caught = opts.onDown();
+          pointerActive = true;
+          activeId = e.pointerId;
+          lastY = e.clientY;
+          dragDist = 0;
+          samples = [{ y: e.clientY, t: performance.now() }];
+          try { container.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+
+        container.addEventListener('pointermove', function (e) {
+          if (!pointerActive || e.pointerId !== activeId) return;
+          e.preventDefault();
+          var dy = e.clientY - lastY;
+          lastY = e.clientY;
+          dragDist += Math.abs(dy);
+          opts.onMove(dy);
+          var now = performance.now();
+          samples.push({ y: e.clientY, t: now });
+          while (samples.length > 2 && now - samples[0].t > 95) samples.shift();
+        });
+
+        function finishPointer(e) {
+          if (!pointerActive || e.pointerId !== activeId) return;
+          pointerActive = false;
+          activeId = null;
+          var now = performance.now();
+          if (dragDist < 6 && !caught) {
+            var rect = container.getBoundingClientRect();
+            var rowOffset = Math.round((e.clientY - rect.top - 3.5 * itemHeight) / itemHeight);
+            if (rowOffset !== 0) {
+              opts.onTapRow(rowOffset);
+              return;
+            }
+          }
+          while (samples.length > 1 && now - samples[0].t > 95) samples.shift();
+          var lastS = samples[samples.length - 1], firstS = samples[0], dt = lastS.t - firstS.t;
+          if (now - lastS.t > 65 || dt < 6) {
+            opts.onRelease(0);
+          } else {
+            opts.onRelease((lastS.y - firstS.y) / dt);
+          }
+        }
+
+        container.addEventListener('pointerup', finishPointer);
+        container.addEventListener('pointercancel', finishPointer);
+        container.addEventListener('wheel', function (e) {
+          e.preventDefault();
+          ensureAudio();
+          if (Math.abs(e.deltaY) < 0.5) return;
+          var nowW = performance.now();
+          if (nowW - lastWheelMs > 160) wheelAccum = 0;
+          lastWheelMs = nowW;
+          var steps = 0;
+          if (e.deltaMode !== 0 || Math.abs(e.deltaY) >= 60) {
+            steps = e.deltaY > 0 ? 1 : -1;
+            wheelAccum = 0;
+          } else {
+            wheelAccum += e.deltaY;
+            var thr = Math.max(24, itemHeight * 0.55);
+            if (Math.abs(wheelAccum) >= thr) {
+              steps = wheelAccum > 0 ? Math.floor(wheelAccum / thr) : Math.ceil(wheelAccum / thr);
+              wheelAccum -= steps * thr;
+            }
+          }
+          if (steps !== 0) opts.onWheelSteps(steps);
+        }, { passive: false });
+      }
+
+      var wheelControllers = {};
+
+      function createBoundedKineticWheel(container, items, formatFn, initialIndex, onSelect) {
+        var pool = createDrumPool(container);
+        var activeIdx = Math.max(0, Math.min(items.length - 1, initialIndex));
+        var posPx = activeIdx * itemHeight;
+        var velocity = 0, targetSnapPx = null, animRaf = null, lastFrameTime = 0;
+        var FRICTION_PER_MS = 0.9922;
+
+        function maxPos() { return Math.max(0, (items.length - 1) * itemHeight); }
+        function clampPos(v) { return Math.max(0, Math.min(maxPos(), v)); }
+
+        function renderWheel(allowSound, forceSelect) {
+          var centerIdx = Math.max(0, Math.min(items.length - 1, Math.round(posPx / itemHeight)));
+          if (centerIdx !== activeIdx || forceSelect) {
+            var changed = (centerIdx !== activeIdx);
+            activeIdx = centerIdx;
+            onSelect(items[activeIdx], activeIdx);
+            if (changed && allowSound) playWheelTick();
+          }
+          var centerY = 3 * itemHeight;
+          for (var i = 0; i < 11; i++) {
+            var idx = centerIdx + (i - 5), node = pool[i];
+            if (idx < 0 || idx >= items.length) {
+              node.style.visibility = 'hidden';
+            } else {
+              node.style.visibility = 'visible';
+              node.style.transform = 'translate3d(0,' + (centerY + (idx * itemHeight - posPx)).toFixed(2) + 'px,0)';
+              var lbl = formatFn(items[idx]);
+              if (node.textContent !== lbl) node.textContent = lbl;
+              node.classList.toggle('is-selected', idx === centerIdx);
+            }
+          }
+        }
+
+        function stopAnimation() {
+          if (animRaf !== null) { cancelAnimationFrame(animRaf); animRaf = null; }
+          velocity = 0;
+          targetSnapPx = null;
+        }
+
+        function stepPhysics() {
+          var now = performance.now();
+          var dt = Math.min(40, Math.max(1, now - lastFrameTime));
+          lastFrameTime = now;
+
+          if (targetSnapPx !== null) {
+            var diff = targetSnapPx - posPx;
+            if (Math.abs(diff) < 0.45) {
+              posPx = targetSnapPx;
+              targetSnapPx = null;
+              renderWheel(true, false);
+              animRaf = null;
+              return;
+            }
+            posPx += diff * (1 - Math.pow(0.72, dt / 16.67));
+            renderWheel(true, false);
+            animRaf = requestAnimationFrame(stepPhysics);
+            return;
+          }
+
+          if (Math.abs(velocity) > 0.08) {
+            posPx += velocity * dt;
+            if (posPx <= 0 || posPx >= maxPos()) {
+              posPx = clampPos(posPx);
+              velocity = 0;
+            } else {
+              velocity *= Math.pow(FRICTION_PER_MS, dt);
+            }
+            renderWheel(true, false);
+            animRaf = requestAnimationFrame(stepPhysics);
+          } else {
+            velocity = 0;
+            targetSnapPx = Math.round(posPx / itemHeight) * itemHeight;
+            animRaf = requestAnimationFrame(stepPhysics);
+          }
+        }
+
+        function startLoop() {
+          if (animRaf === null) {
+            lastFrameTime = performance.now();
+            animRaf = requestAnimationFrame(stepPhysics);
+          }
+        }
+
+        bindDrumGesture(container, {
+          onDown: function () {
+            var wasMoving = (Math.abs(velocity) > 0.12 || targetSnapPx !== null);
+            stopAnimation();
+            return wasMoving;
+          },
+          onMove: function (dy) {
+            posPx = clampPos(posPx - dy);
+            renderWheel(true, false);
+          },
+          onTapRow: function (rowOffset) {
+            targetSnapPx = Math.max(0, Math.min(items.length - 1, activeIdx + rowOffset)) * itemHeight;
+            startLoop();
+          },
+          onRelease: function (rawPointerVel) {
+            var dragVel = -rawPointerVel, speed = Math.abs(dragVel);
+            if (speed > 0.24) {
+              velocity = (dragVel < 0 ? -1 : 1) * Math.min(3.4, (speed - 0.18) * 0.62);
+              targetSnapPx = null;
+            } else {
+              velocity = 0;
+              targetSnapPx = Math.round(posPx / itemHeight) * itemHeight;
+            }
+            startLoop();
+          },
+          onWheelSteps: function (steps) {
+            velocity = 0;
+            var baseIdx = targetSnapPx !== null ? Math.round(targetSnapPx / itemHeight) : Math.round(posPx / itemHeight);
+            targetSnapPx = Math.max(0, Math.min(items.length - 1, baseIdx + steps)) * itemHeight;
+            startLoop();
+          }
+        });
+
+        renderWheel(false, true);
+
+        return {
+          animateToValue: function (val) {
+            var idx = items.indexOf(val);
+            if (idx < 0) return;
+            velocity = 0;
+            targetSnapPx = idx * itemHeight;
+            startLoop();
+          },
+          commitAndGetValue: function () {
+            stopAnimation();
+            activeIdx = Math.max(0, Math.min(items.length - 1, Math.round(posPx / itemHeight)));
+            posPx = activeIdx * itemHeight;
+            renderWheel(false, true);
+            return items[activeIdx];
+          },
+          onMetricsResize: function (newH) {
+            stopAnimation();
+            posPx = activeIdx * newH;
+            renderWheel(false, false);
+          }
+        };
+      }
+
+      function mod10(n) { return ((n % 10) + 10) % 10; }
+
+      function createCoupledSecondsOdometer(intContainer, d1Container, d2Container, onCentiChange) {
+        var FRICTION_PER_MS = 0.9912;
+        var maxInt = 60, maxCenti = 6000;
+        var animRaf = null, lastFrameMs = 0;
+
+        function makeDrum(elCol, isInt) {
+          return { el: elCol, pool: createDrumPool(elCol), isInt: isInt, u: 0, kRound: 0, velU: 0, targetU: null, active: false };
+        }
+
+        var dInt = makeDrum(intContainer, true);
+        var d1 = makeDrum(d1Container, false);
+        var d2 = makeDrum(d2Container, false);
+        var allDrums = [dInt, d1, d2];
+
+        function getCurrentCenti() {
+          return dInt.kRound * 100 + mod10(d1.kRound) * 10 + mod10(d2.kRound);
+        }
+
+        function setExactCenti(centi, silent) {
+          var c = Math.max(0, Math.min(maxCenti, Math.round(centi)));
+          dInt.u = dInt.kRound = Math.floor(c / 100);
+          d1.u = d1.kRound = Math.floor(d1.kRound / 10) * 10 + Math.floor((c % 100) / 10);
+          d2.u = d2.kRound = Math.floor(d2.kRound / 10) * 10 + (c % 10);
+          for (var i = 0; i < 3; i++) { allDrums[i].velU = 0; allDrums[i].targetU = null; }
+          renderAll();
+          if (!silent) onCentiChange(getCurrentCenti());
+        }
+
+        function nudgeIntByCarry(carry) {
+          var base = dInt.targetU !== null ? Math.round(dInt.targetU) : dInt.kRound;
+          var next = base + carry;
+          if (next < 0 || next > maxInt) return false;
+          dInt.kRound = dInt.targetU = next;
+          startLoop();
+          return true;
+        }
+
+        function nudgeD1ByCarry(carry) {
+          var base = d1.targetU !== null ? Math.round(d1.targetU) : d1.kRound;
+          var next = base + carry;
+          var cInt = Math.floor(next / 10) - Math.floor(d1.kRound / 10);
+          if (cInt !== 0 && !nudgeIntByCarry(cInt)) return false;
+          var testInt = dInt.targetU !== null ? Math.round(dInt.targetU) : dInt.kRound;
+          if (testInt * 100 + mod10(next) * 10 > maxCenti) return false;
+          d1.kRound = d1.targetU = next;
+          startLoop();
+          return true;
+        }
+
+        function applyIntChange(nextU, allowSound) {
+          var clamped = Math.max(0, Math.min(maxInt, nextU));
+          if (clamped !== nextU) dInt.velU = 0;
+          dInt.u = clamped;
+          var newK = Math.round(clamped), changed = (newK !== dInt.kRound);
+          dInt.kRound = newK;
+          if (getCurrentCenti() > maxCenti) {
+            d1.u = d1.kRound = Math.floor(d1.kRound / 10) * 10;
+            d2.u = d2.kRound = Math.floor(d2.kRound / 10) * 10;
+            d1.velU = d2.velU = 0;
+            d1.targetU = d2.targetU = null;
+          }
+          if (changed) { onCentiChange(getCurrentCenti()); if (allowSound) playWheelTick(); }
+        }
+
+        function applyD1Change(nextU, allowSound) {
+          var zeroSlot = Math.floor(d1.kRound / 10) * 10;
+          if (dInt.kRound === 0 && mod10(d1.kRound) === 0 && nextU < zeroSlot - 0.49) {
+            nextU = zeroSlot; d1.velU = 0; d1.targetU = zeroSlot;
+          }
+          if (dInt.kRound === maxInt && mod10(d1.kRound) === 0 && nextU > zeroSlot) {
+            nextU = zeroSlot; d1.velU = 0; d1.targetU = zeroSlot;
+          }
+          var newK = Math.round(nextU), carry = Math.floor(newK / 10) - Math.floor(d1.kRound / 10);
+          if (carry !== 0 && !nudgeIntByCarry(carry)) {
+            var stopK = carry < 0 ? zeroSlot : (zeroSlot + 9);
+            d1.u = d1.kRound = stopK; d1.velU = 0; d1.targetU = null;
+            onCentiChange(getCurrentCenti());
+            return;
+          }
+          var changed = (newK !== d1.kRound);
+          d1.u = nextU; d1.kRound = newK;
+          if (getCurrentCenti() > maxCenti) { setExactCenti(maxCenti, false); return; }
+          if (changed) { onCentiChange(getCurrentCenti()); if (allowSound) playWheelTick(); }
+        }
+
+        function applyD2Change(nextU, allowSound) {
+          var zeroSlot = Math.floor(d2.kRound / 10) * 10;
+          if (dInt.kRound === 0 && mod10(d1.kRound) === 0 && mod10(d2.kRound) === 0 && nextU < zeroSlot - 0.49) {
+            nextU = zeroSlot; d2.velU = 0; d2.targetU = zeroSlot;
+          }
+          if (getCurrentCenti() >= maxCenti && mod10(d2.kRound) === 0 && nextU > zeroSlot) {
+            nextU = zeroSlot; d2.velU = 0; d2.targetU = zeroSlot;
+          }
+          var newK = Math.round(nextU), carry = Math.floor(newK / 10) - Math.floor(d2.kRound / 10);
+          if (carry !== 0 && !nudgeD1ByCarry(carry)) {
+            d2.u = d2.kRound = zeroSlot; d2.velU = 0; d2.targetU = null;
+            onCentiChange(getCurrentCenti());
+            return;
+          }
+          var changed = (newK !== d2.kRound);
+          d2.u = nextU; d2.kRound = newK;
+          if (getCurrentCenti() > maxCenti) { setExactCenti(maxCenti, false); return; }
+          if (changed) { onCentiChange(getCurrentCenti()); if (allowSound) playWheelTick(); }
+        }
+
+        function renderAll() {
+          var centerY = 3 * itemHeight;
+          for (var d = 0; d < 3; d++) {
+            var drum = allDrums[d], ck = drum.kRound;
+            for (var i = 0; i < 11; i++) {
+              var k = ck - (i - 5), node = drum.pool[i];
+              if (drum.isInt && (k < 0 || k > maxInt)) {
+                node.style.visibility = 'hidden';
+              } else {
+                node.style.visibility = 'visible';
+                node.style.transform = 'translate3d(0,' + (centerY - (k - drum.u) * itemHeight).toFixed(2) + 'px,0)';
+                var txt = drum.isInt ? String(k) : String(mod10(k));
+                if (node.textContent !== txt) node.textContent = txt;
+                node.classList.toggle('is-selected', k === ck);
+              }
+            }
+          }
+        }
+
+        function stepDrum(drum, applyFn, dt) {
+          if (drum.active) return false;
+          if (drum.targetU !== null) {
+            var diff = drum.targetU - drum.u;
+            if (Math.abs(diff) < 0.012) {
+              applyFn(drum.targetU, true);
+              drum.targetU = null;
+              return false;
+            }
+            applyFn(drum.u + diff * (1 - Math.pow(0.70, dt / 16.67)), true);
+            return true;
+          }
+          if (Math.abs(drum.velU) > 0.0018) {
+            applyFn(drum.u + drum.velU * dt, true);
+            drum.velU *= Math.pow(FRICTION_PER_MS, dt);
+            return true;
+          }
+          if (Math.abs(drum.u - Math.round(drum.u)) > 0.002) {
+            drum.velU = 0;
+            drum.targetU = Math.round(drum.u);
+            return true;
+          }
+          drum.velU = 0;
+          drum.u = Math.round(drum.u);
+          return false;
+        }
+
+        function tickPhysics() {
+          var now = performance.now();
+          var dt = Math.min(40, Math.max(1, now - lastFrameMs));
+          lastFrameMs = now;
+          var a1 = stepDrum(dInt, applyIntChange, dt);
+          var a2 = stepDrum(d1, applyD1Change, dt);
+          var a3 = stepDrum(d2, applyD2Change, dt);
+          renderAll();
+          animRaf = (a1 || a2 || a3) ? requestAnimationFrame(tickPhysics) : null;
+        }
+
+        function startLoop() {
+          if (animRaf === null) {
+            lastFrameMs = performance.now();
+            animRaf = requestAnimationFrame(tickPhysics);
+          }
+        }
+
+        function wireOdoDrum(drum, applyFn) {
+          bindDrumGesture(drum.el, {
+            onDown: function () {
+              var wasMoving = (Math.abs(drum.velU) > 0.002 || drum.targetU !== null);
+              drum.velU = 0;
+              drum.targetU = null;
+              drum.active = true;
+              return wasMoving;
+            },
+            onMove: function (dy) {
+              applyFn(drum.u + dy / (itemHeight * 1.12), true);
+              renderAll();
+            },
+            onTapRow: function (rowOffset) {
+              drum.active = false;
+              drum.targetU = drum.kRound - rowOffset;
+              startLoop();
+            },
+            onRelease: function (rawVelPx) {
+              drum.active = false;
+              var speedPx = Math.abs(rawVelPx);
+              if (speedPx > 0.25) {
+                var eff = Math.min(2.5, (speedPx - 0.20) * 0.50);
+                drum.velU = ((rawVelPx < 0 ? -1 : 1) * eff) / itemHeight;
+                drum.targetU = null;
+              } else {
+                drum.velU = 0;
+                drum.targetU = Math.round(drum.u);
+              }
+              startLoop();
+            },
+            onWheelSteps: function (steps) {
+              var deltaU = -steps;
+              var cur = getCurrentCenti();
+              if ((deltaU < 0 && cur <= 0) || (deltaU > 0 && cur >= maxCenti)) return;
+              drum.velU = 0;
+              var baseU = drum.targetU !== null ? Math.round(drum.targetU) : drum.kRound;
+              var nextU = baseU + deltaU;
+              drum.targetU = drum.isInt ? Math.max(0, Math.min(maxInt, nextU)) : nextU;
+              startLoop();
+            }
+          });
+        }
+
+        wireOdoDrum(dInt, applyIntChange);
+        wireOdoDrum(d1, applyD1Change);
+        wireOdoDrum(d2, applyD2Change);
+
+        return {
+          configureMode: function (newMaxInt, newMaxCenti, targetCenti) {
+            if (animRaf !== null) { cancelAnimationFrame(animRaf); animRaf = null; }
+            maxInt = newMaxInt;
+            maxCenti = newMaxCenti;
+            setExactCenti(targetCenti, false);
+          },
+          commitAndGetCenti: function () {
+            if (animRaf !== null) { cancelAnimationFrame(animRaf); animRaf = null; }
+            for (var i = 0; i < 3; i++) {
+              allDrums[i].active = false;
+              allDrums[i].velU = 0;
+              allDrums[i].targetU = null;
+              allDrums[i].u = allDrums[i].kRound;
+            }
+            var finalCenti = Math.max(0, Math.min(maxCenti, getCurrentCenti()));
+            setExactCenti(finalCenti, true);
+            onCentiChange(finalCenti);
+            return finalCenti;
+          },
+          onMetricsResize: renderAll
+        };
+      }
+
+      function computeAdaptiveBlankMs(pitchMs) {
+        var fastBlank = pitchMs * (1 - state.onRatio);
+        if (pitchMs <= 175) return fastBlank;
+        var cappedBlank = Math.min(300, 175 * (1 - state.onRatio) + (pitchMs - 175) * 0.25);
+        return Math.min(fastBlank, cappedBlank);
+      }
+
+      function solveTotalTiming(totalDurationMs, mouths) {
+        var pitchMs = totalDurationMs / ((mouths - 1) + state.onRatio);
+        for (var iter = 0; iter < 5; iter++) {
+          pitchMs = (totalDurationMs + computeAdaptiveBlankMs(pitchMs)) / mouths;
+        }
+        var blankMs = computeAdaptiveBlankMs(pitchMs);
+        return { pitchMs: pitchMs, onMs: Math.max(16, pitchMs - blankMs) };
+      }
+
+      function updateTimeModeUI() {
+        var isIv = (state.timeMode === 'interval');
+        el.timeColumnTitle.textContent = isIv ? '数字間の時間' : '表示時間（合計）';
+        el.timeColumnTitle.style.color = isIv ? '#065f46' : '#404040';
+      }
+
+      function updateSelectionSummary() {
+        var jumps = [[el.jumpMouth10Btn, 10], [el.jumpMouth15Btn, 15], [el.jumpMouth30Btn, 30]];
+        for (var i = 0; i < jumps.length; i++) {
+          jumps[i][0].classList.toggle('is-active-preset', state.mouths === jumps[i][1]);
+        }
+        if (state.timeMode === 'interval') {
+          var iv = state.intervalCenti / 100;
+          if (state.intervalCenti === 0) {
+            el.selectedSummaryLabel.textContent = state.digits + 'ケタ ・ ' + state.mouths + '口 ・ 数字間 0.00秒';
+          } else {
+            var ivOnSec = Math.max(0.016, iv - computeAdaptiveBlankMs(iv * 1000) / 1000);
+            var approx = ((state.mouths - 1) * iv + ivOnSec).toFixed(2);
+            el.selectedSummaryLabel.textContent =
+              state.digits + 'ケタ ・ ' + state.mouths + '口 ・ 数字間 ' + iv.toFixed(2) + '秒（全体 約' + approx + '秒）';
+          }
+        } else {
+          el.selectedSummaryLabel.textContent =
+            state.digits + 'ケタ ・ ' + state.mouths + '口 ・ 合計 ' + (state.totalCenti / 100).toFixed(2) + '秒';
+        }
+      }
+
+      function syncTimeModeForMouths(mouthVal) {
+        var needed = mouthVal >= 50 ? 'interval' : 'total';
+        if (needed === state.timeMode) return;
+        state.timeMode = needed;
+        updateTimeModeUI();
+        if (wheelControllers.odometer) {
+          if (needed === 'interval') wheelControllers.odometer.configureMode(2, 200, state.intervalCenti);
+          else wheelControllers.odometer.configureMode(60, 6000, state.totalCenti);
+        }
+      }
+
+      function initWheels() {
+        wheelControllers.odometer = createCoupledSecondsOdometer(
+          el.wheelSecInt, el.wheelSecD1, el.wheelSecD2,
+          function (centi) {
+            if (state.timeMode === 'interval') state.intervalCenti = centi;
+            else state.totalCenti = centi;
+            updateSelectionSummary();
+          }
+        );
+        wheelControllers.odometer.configureMode(60, 6000, state.totalCenti);
+
+        wheelControllers.digits = createBoundedKineticWheel(
+          el.wheelDigits, DIGIT_OPTIONS, function (v) { return v + 'ケタ'; },
+          DIGIT_OPTIONS.indexOf(state.digits),
+          function (val) { state.digits = val; updateSelectionSummary(); }
+        );
+
+        wheelControllers.mouths = createBoundedKineticWheel(
+          el.wheelMouths, MOUTH_OPTIONS, function (v) { return v + '口'; },
+          MOUTH_OPTIONS.indexOf(state.mouths),
+          function (val) { state.mouths = val; syncTimeModeForMouths(val); updateSelectionSummary(); }
+        );
+
+        updateTimeModeUI();
+        updateSelectionSummary();
+      }
+
+      window.addEventListener('resize', function () {
+        computeWheelMetrics();
+        if (wheelControllers.digits) {
+          wheelControllers.digits.onMetricsResize(itemHeight);
+          wheelControllers.mouths.onMetricsResize(itemHeight);
+          wheelControllers.odometer.onMetricsResize();
+        }
+        if (state.phase === 'countdown' || state.phase === 'flashing') {
+          applyFullScreenFlashFontSize(state.digits);
+        }
+      });
+
+      // Problem Generation Engine (均等数字・同数字除外・珠算バランス最適化)
+      function getConstraintBounds(digits, mouths) {
+        var minVal = Math.pow(10, digits - 1), maxVal = Math.pow(10, digits) - 1;
+        var expected = ((minVal + maxVal) / 2) * mouths;
+        var minSum = (digits === 3 && mouths === 15) ? 6500 : Math.round(expected * (6500 / 8242.5));
+        var maxSum = (digits === 3 && mouths === 15) ? 9500 : Math.round(expected * (9500 / 8242.5));
+        return { minVal: minVal, maxVal: maxVal, minSum: minSum, maxSum: maxSum };
+      }
+
+      function shuffleArray(arr) {
+        for (var i = arr.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      function evaluateSorobanStep(runningBefore, addVal, digits) {
+        var addStr = String(addVal), stepCarries = 0, stepFives = 0, currentVal = runningBefore;
+        for (var pos = 0; pos < digits; pos++) {
+          var d = parseInt(addStr.charAt(pos), 10);
+          if (d === 0) continue;
+          var placeScale = Math.pow(10, digits - 1 - pos);
+          var rodBefore = Math.floor(currentVal / placeScale) % 10;
+          var rodSum = rodBefore + d;
+          if (rodSum < 10) {
+            if (rodBefore < 5 && rodSum >= 5 && d !== 5) stepFives++;
+          } else {
+            stepCarries++;
+            if (rodBefore >= 5 && (rodSum - 10) < 5 && d !== 5) stepFives++;
+            var leftRod = Math.floor(currentVal / (placeScale * 10)) % 10;
+            if (leftRod === 4) stepFives++;
+            else if (leftRod === 9) stepCarries++;
+          }
+          currentVal += d * placeScale;
+        }
+        return { afterVal: currentVal, stepCarries: stepCarries, stepFives: stepFives };
+      }
+
+      function rowsHaveAdjacentDup(rA, rB, digits) {
+        for (var c = 0; c < digits; c++) if (rA[c] === rB[c]) return true;
+        return false;
+      }
+
+      function rowToNumber(rowDigits) {
+        var v = 0;
+        for (var i = 0; i < rowDigits.length; i++) v = v * 10 + rowDigits[i];
+        return v;
+      }
+
+      function buildBalancedGrid(digits, mouths) {
+        if (digits >= 9) {
+          var omitList = [];
+          if (digits === 9) {
+            var baseOmit = Math.floor(mouths / 10), remOmit = mouths % 10;
+            for (var od = 0; od < 10; od++) for (var oc = 0; oc < baseOmit; oc++) omitList.push(od);
+            var extraOmit = shuffleArray([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+            for (var oe = 0; oe < remOmit; oe++) omitList.push(extraOmit[oe]);
+            shuffleArray(omitList);
+          }
+          var gridHigh = [], seqHigh = [], usedHigh = {};
+          for (var hr = 0; hr < mouths; hr++) {
+            var poolH = [];
+            for (var hd = 0; hd < 10; hd++) if (!(digits === 9 && hd === omitList[hr])) poolH.push(hd);
+            var foundRow = null, foundVal = 0;
+            for (var hTry = 0; hTry < 60; hTry++) {
+              var candRow = shuffleArray(poolH.slice());
+              if (candRow[0] === 0) {
+                var sw = 1 + Math.floor(Math.random() * (candRow.length - 1));
+                var t0 = candRow[0]; candRow[0] = candRow[sw]; candRow[sw] = t0;
+              }
+              if (hr > 0 && rowsHaveAdjacentDup(gridHigh[hr - 1], candRow, digits)) continue;
+              var valH = rowToNumber(candRow);
+              if (usedHigh[valH]) continue;
+              foundRow = candRow; foundVal = valH; break;
+            }
+            if (!foundRow) return null;
+            gridHigh.push(foundRow); seqHigh.push(foundVal); usedHigh[foundVal] = true;
+          }
+          return { grid: gridHigh, seq: seqHigh };
+        }
+
+        var totalSlots = digits * mouths, baseCount = Math.floor(totalSlots / 10), rem = totalSlots % 10;
+        var totalCounts = [baseCount, baseCount, baseCount, baseCount, baseCount, baseCount, baseCount, baseCount, baseCount, baseCount];
+        var extraOrder = shuffleArray([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+        for (var e = 0; e < rem; e++) totalCounts[extraOrder[e]]++;
+
+        var colPools = [];
+        for (var c = 0; c < digits; c++) colPools.push([]);
+
+        var remCounts = totalCounts.slice(), leadOrder = shuffleArray([1, 2, 3, 4, 5, 6, 7, 8, 9]), leadNeed = mouths;
+        while (leadNeed > 0) {
+          var progressed = false;
+          for (var li = 0; li < leadOrder.length && leadNeed > 0; li++) {
+            var ld = leadOrder[li];
+            if (remCounts[ld] > 0) { colPools[0].push(ld); remCounts[ld]--; leadNeed--; progressed = true; }
+          }
+          if (!progressed) return null;
+        }
+
+        var lowerBag = [];
+        for (var dig = 0; dig < 10; dig++) for (var k = 0; k < remCounts[dig]; k++) lowerBag.push(dig);
+        shuffleArray(lowerBag);
+        for (var bi = 0; bi < lowerBag.length; bi++) colPools[1 + (bi % (digits - 1))].push(lowerBag[bi]);
+        for (var cp = 0; cp < digits; cp++) shuffleArray(colPools[cp]);
+
+        var grid = [];
+        for (var r = 0; r < mouths; r++) {
+          var row = [];
+          for (var col = 0; col < digits; col++) row.push(colPools[col][r]);
+          grid.push(row);
+        }
+
+        for (var pass = 0; pass < 40; pass++) {
+          var conflict = false;
+          for (var r1 = 0; r1 < mouths; r1++) {
+            for (var c1 = 0; c1 < digits; c1++) {
+              var dup = false;
+              for (var c2 = 0; c2 < c1; c2++) if (grid[r1][c1] === grid[r1][c2]) { dup = true; break; }
+              if (!dup) continue;
+              conflict = true;
+              var fixed = false, startR = Math.floor(Math.random() * mouths);
+              for (var off = 0; off < mouths; off++) {
+                var r2 = (startR + off) % mouths;
+                if (r2 === r1 || grid[r1][c1] === grid[r2][c1]) continue;
+                var v1 = grid[r1][c1], v2 = grid[r2][c1], ok = true;
+                for (var ck = 0; ck < digits; ck++) {
+                  if (ck !== c1 && (grid[r1][ck] === v2 || grid[r2][ck] === v1)) { ok = false; break; }
+                }
+                if (ok) { grid[r1][c1] = v2; grid[r2][c1] = v1; fixed = true; break; }
+              }
+              if (!fixed) {
+                var rr = Math.floor(Math.random() * mouths), tv = grid[r1][c1];
+                grid[r1][c1] = grid[rr][c1]; grid[rr][c1] = tv;
+              }
+            }
+          }
+          if (!conflict) break;
+        }
+
+        for (var vr = 0; vr < mouths; vr++) {
+          for (var vc1 = 0; vc1 < digits; vc1++) {
+            for (var vc2 = vc1 + 1; vc2 < digits; vc2++) if (grid[vr][vc1] === grid[vr][vc2]) return null;
+          }
+        }
+
+        if (!(digits === 2 && mouths > 40)) {
+          var numCounts = {};
+          for (var nc = 0; nc < mouths; nc++) {
+            var vi = rowToNumber(grid[nc]);
+            numCounts[vi] = (numCounts[vi] || 0) + 1;
+          }
+          for (var dPass = 0; dPass < 40; dPass++) {
+            var dupFound = false;
+            for (var dr = 0; dr < mouths; dr++) {
+              var nv = rowToNumber(grid[dr]);
+              if (numCounts[nv] <= 1) continue;
+              dupFound = true;
+              var resolved = false, colOrder = [];
+              for (var cc = 0; cc < digits; cc++) colOrder.push(cc);
+              shuffleArray(colOrder);
+              for (var ci = 0; ci < colOrder.length && !resolved; ci++) {
+                var sc = colOrder[ci], startSw = Math.floor(Math.random() * mouths);
+                for (var so = 0; so < mouths; so++) {
+                  var dr2 = (startSw + so) % mouths;
+                  if (dr2 === dr || grid[dr][sc] === grid[dr2][sc]) continue;
+                  var a = grid[dr][sc], b = grid[dr2][sc], okSw = true;
+                  for (var chk = 0; chk < digits; chk++) {
+                    if (chk !== sc && (grid[dr][chk] === b || grid[dr2][chk] === a)) { okSw = false; break; }
+                  }
+                  if (!okSw) continue;
+                  var oldV2 = rowToNumber(grid[dr2]);
+                  grid[dr][sc] = b; grid[dr2][sc] = a;
+                  var n1 = rowToNumber(grid[dr]), n2 = rowToNumber(grid[dr2]);
+                  if (n1 !== n2 && !numCounts[n1] && !numCounts[n2]) {
+                    numCounts[nv]--; numCounts[oldV2]--; numCounts[n1] = 1; numCounts[n2] = 1;
+                    resolved = true; break;
+                  }
+                  grid[dr][sc] = a; grid[dr2][sc] = b;
+                }
+              }
+              if (!resolved) return null;
+            }
+            if (!dupFound) break;
+          }
+        }
+
+        var remaining = shuffleArray(grid.slice());
+        var ordered = [remaining.pop()];
+        while (remaining.length > 0) {
+          var prevRow = ordered[ordered.length - 1], pickIdx = -1;
+          for (var ri = 0; ri < remaining.length; ri++) {
+            if (!rowsHaveAdjacentDup(prevRow, remaining[ri], digits)) { pickIdx = ri; break; }
+          }
+          if (pickIdx !== -1) {
+            ordered.push(remaining.splice(pickIdx, 1)[0]);
+          } else {
+            var orphan = remaining.pop(), inserted = false;
+            for (var ins = 0; ins <= ordered.length; ins++) {
+              var okL = (ins === 0) || !rowsHaveAdjacentDup(ordered[ins - 1], orphan, digits);
+              var okR = (ins === ordered.length) || !rowsHaveAdjacentDup(orphan, ordered[ins], digits);
+              if (okL && okR) { ordered.splice(ins, 0, orphan); inserted = true; break; }
+            }
+            if (!inserted) return null;
+          }
+        }
+
+        var seq = [];
+        for (var sr = 0; sr < ordered.length; sr++) seq.push(rowToNumber(ordered[sr]));
+        return { grid: ordered, seq: seq };
+      }
+
+      function generateCompetitiveProblem(digits, mouths) {
+        var b = getConstraintBounds(digits, mouths);
+        var bestFallback = null, bestPenalty = 1e9;
+        var minCarryR = mouths < 8 ? 0.25 : 0.35, maxCarryR = mouths < 8 ? 0.75 : 0.68, minFiveR = mouths < 8 ? 0.12 : 0.18;
+        var maxAttempts = mouths >= 50 ? 60 : 180;
+
+        for (var attempt = 1; attempt <= maxAttempts; attempt++) {
+          var built = buildBalancedGrid(digits, mouths);
+          if (!built) continue;
+          var seq = built.seq, running = seq[0], simpleStreak = 0, maxSimpleStreak = 0, carry10Count = 0, fiveBeadCount = 0;
+
+          for (var i = 1; i < mouths; i++) {
+            var st = evaluateSorobanStep(running, seq[i], digits);
+            running = st.afterVal;
+            carry10Count += st.stepCarries;
+            fiveBeadCount += st.stepFives;
+            if (st.stepCarries === 0 && st.stepFives === 0) {
+              simpleStreak++;
+              if (simpleStreak > maxSimpleStreak) maxSimpleStreak = simpleStreak;
+            } else {
+              simpleStreak = 0;
+            }
+          }
+
+          var totalOps = (mouths - 1) * digits;
+          var carryRatio = carry10Count / totalOps, fiveRatio = fiveBeadCount / totalOps;
+          var penalty = 0;
+          if (running < b.minSum) penalty += (b.minSum - running) / b.minVal;
+          if (running > b.maxSum) penalty += (running - b.maxSum) / b.minVal;
+          if (maxSimpleStreak >= 3) penalty += (maxSimpleStreak - 2) * 10;
+          if (carryRatio < minCarryR) penalty += (minCarryR - carryRatio) * 40;
+          if (carryRatio > maxCarryR) penalty += (carryRatio - maxCarryR) * 40;
+          if (fiveRatio < minFiveR) penalty += (minFiveR - fiveRatio) * 40;
+
+          if (penalty < bestPenalty) {
+            bestPenalty = penalty;
+            bestFallback = { sequence: seq, total: running };
+          }
+          if (penalty === 0) return bestFallback;
+        }
+
+        if (bestFallback) return bestFallback;
+        for (var fb = 0; fb < 200; fb++) {
+          var builtFb = buildBalancedGrid(digits, mouths);
+          if (builtFb) {
+            var sumFb = 0;
+            for (var fi = 0; fi < builtFb.seq.length; fi++) sumFb += builtFb.seq[fi];
+            return { sequence: builtFb.seq, total: sumFb };
+          }
+        }
+        return { sequence: [], total: 0 };
+      }
+
+      function formatWithCommas(val) {
+        var raw = String(val === undefined || val === null ? '' : val).replace(/[^0-9]/g, '');
+        return raw === '' ? '' : raw.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+
+      function applyFullScreenFlashFontSize(digits) {
+        var sizeMap = {
+          2: 'min(70vh, 70vw)',
+          3: 'min(70vh, 49vw)',
+          4: 'min(70vh, 35vw)',
+          5: 'min(70vh, 28.8vw)',
+          6: 'min(70vh, 24.5vw)',
+          7: 'min(70vh, 20.4vw)',
+          8: 'min(70vh, 18.1vw)',
+          9: 'min(70vh, 16.3vw)',
+          10: 'min(70vh, 14.3vw)'
+        };
+        el.flashedNumberBox.style.fontSize = sizeMap[digits] || 'min(70vh, 14.3vw)';
+      }
+
+      function applyAnswerTextSizing(node, rawDigitCount) {
+        if (rawDigitCount <= 6) node.style.fontSize = 'clamp(34px, 8.8vh, 76px)';
+        else if (rawDigitCount <= 8) node.style.fontSize = 'clamp(30px, 7.8vh, 66px)';
+        else if (rawDigitCount <= 10) node.style.fontSize = 'clamp(25px, 6.4vh, 52px)';
+        else if (rawDigitCount <= 12) node.style.fontSize = 'clamp(21px, 5.2vh, 42px)';
+        else node.style.fontSize = 'clamp(18px, 4.4vh, 34px)';
+      }
+
+      function clearTimers() {
+        if (state.rafId !== null) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+        while (state.timerIds.length > 0) clearTimeout(state.timerIds.pop());
+      }
+
+      function closeReviewModal() {
+        el.reviewModal.classList.add('hidden');
+      }
+
+      function showScreen(phase) {
+        state.phase = phase;
+        el.screenSelect.classList.toggle('hidden', phase !== 'select');
+        el.screenFlash.classList.toggle('hidden', phase !== 'countdown' && phase !== 'flashing');
+        el.screenInput.classList.toggle('hidden', phase !== 'input');
+        el.screenResult.classList.toggle('hidden', phase !== 'result');
+        if (phase !== 'result') closeReviewModal();
+      }
+
+      function enterStartBranch(replaySame) {
+        clearTimers();
+        ensureAudio();
+        playTapClick();
+
+        if (wheelControllers.odometer && state.phase === 'select') {
+          state.digits = wheelControllers.digits.commitAndGetValue();
+          state.mouths = wheelControllers.mouths.commitAndGetValue();
+          syncTimeModeForMouths(state.mouths);
+          var committed = wheelControllers.odometer.commitAndGetCenti();
+          if (state.timeMode === 'interval') state.intervalCenti = committed;
+          else state.totalCenti = committed;
+          updateSelectionSummary();
+        }
+
+        var lockedDigits = state.digits, lockedMouths = state.mouths;
+        var totalDurationMs = 0, pitchMs = 0, onMs = 0;
+
+        if (lockedMouths >= 50) {
+          var ivSec = state.intervalCenti / 100;
+          if (ivSec <= 0.03) {
+            pitchMs = Math.max(33.4, ivSec * 1000);
+            onMs = pitchMs * state.onRatio;
+          } else {
+            pitchMs = Math.round(ivSec * 1000 * 1000) / 1000;
+            onMs = Math.max(16, pitchMs - computeAdaptiveBlankMs(pitchMs));
+          }
+          totalDurationMs = Math.round((lockedMouths - 1) * pitchMs + onMs);
+          state.lastSettingDesc = '数字間隔 ' + ivSec.toFixed(2) + '秒（' + lockedMouths + '口）';
+        } else {
+          var totSec = state.totalCenti / 100;
+          totalDurationMs = Math.max(Math.round(lockedMouths * 33.4), Math.round(totSec * 1000));
+          var solved = solveTotalTiming(totalDurationMs, lockedMouths);
+          pitchMs = solved.pitchMs;
+          onMs = solved.onMs;
+          state.lastSettingDesc = '設定合計 ' + totSec.toFixed(2) + '秒';
+        }
+
+        if (!(replaySame === true && state.currentSequence && state.currentSequence.length === lockedMouths)) {
+          var problem = generateCompetitiveProblem(lockedDigits, lockedMouths);
+          state.currentSequence = problem.sequence;
+          state.expectedSum = problem.total;
+        }
+        state.answerStr = '';
+
+        el.flashedNumberBox.textContent = '';
+        applyFullScreenFlashFontSize(lockedDigits);
+        showScreen('countdown');
+
+        var runConfig = { totalDurationMs: totalDurationMs, pitchMs: pitchMs, onMs: onMs };
+        state.timerIds.push(
+          setTimeout(playCountdownCueBeep, 260),
+          setTimeout(playCountdownCueBeep, 1116),
+          setTimeout(function () { runFlashSequence(runConfig); }, 1946)
+        );
+      }
+
+      function runFlashSequence(runConfig) {
+        showScreen('flashing');
+        var seq = state.currentSequence, totalMouths = seq.length;
+
+        state.rafId = requestAnimationFrame(function () {
+          var finished = false, t0 = performance.now();
+          var currentlyShown = formatWithCommas(seq[0]);
+          el.flashedNumberBox.textContent = currentlyShown;
+          playFlashNumberPop(runConfig.pitchMs);
+
+          var lastShownMouthIdx = 0, lastSoundIdx = 0, sawBlank = false;
+
+          function finishAtExactEnd() {
+            if (finished) return;
+            finished = true;
+            state.lastMeasuredSec = ((performance.now() - t0) / 1000).toFixed(3);
+            if (state.rafId !== null) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+            el.flashedNumberBox.textContent = '';
+            state.timerIds.push(setTimeout(function () {
+              state.answerStr = '';
+              el.answerDisplay.textContent = '';
+              applyAnswerTextSizing(el.answerDisplay, 0);
+              showScreen('input');
+            }, 95));
+          }
+
+          state.timerIds.push(setTimeout(finishAtExactEnd, runConfig.totalDurationMs));
+
+          function tick() {
+            if (finished) return;
+            var elapsed = performance.now() - t0;
+            if (elapsed >= runConfig.totalDurationMs) { finishAtExactEnd(); return; }
+
+            var idx = Math.min(totalMouths - 1, Math.floor(elapsed / runConfig.pitchMs));
+            var withinCycle = elapsed - idx * runConfig.pitchMs;
+            var isOn = (idx === totalMouths - 1) ? true : (withinCycle < runConfig.onMs);
+            if (isOn && idx > lastShownMouthIdx && !sawBlank) isOn = false;
+
+            if (!isOn) {
+              sawBlank = true;
+              if (currentlyShown !== '') { currentlyShown = ''; el.flashedNumberBox.textContent = ''; }
+            } else {
+              var nextStr = formatWithCommas(seq[idx]);
+              if (idx > lastShownMouthIdx) { lastShownMouthIdx = idx; sawBlank = false; }
+              if (idx > lastSoundIdx) { lastSoundIdx = idx; playFlashNumberPop(runConfig.pitchMs); }
+              if (currentlyShown !== nextStr) { currentlyShown = nextStr; el.flashedNumberBox.textContent = nextStr; }
+            }
+            state.rafId = requestAnimationFrame(tick);
+          }
+
+          state.rafId = requestAnimationFrame(tick);
+        });
+      }
+
+      function handleKeyInput(key) {
+        if (state.phase !== 'input') return;
+        if (key === 'CLEAR') { state.answerStr = ''; playTapClick(); }
+        else if (key === 'BACK') { state.answerStr = state.answerStr.slice(0, -1); playTapClick(); }
+        else if (key === 'SUBMIT') { submitAnswer(); return; }
+        else if (/^\d+$/.test(key) && state.answerStr.length + key.length <= 14) {
+          state.answerStr = (state.answerStr === '0') ? key : (state.answerStr + key);
+          playTapClick();
+        }
+        el.answerDisplay.textContent = formatWithCommas(state.answerStr);
+        applyAnswerTextSizing(el.answerDisplay, state.answerStr.length);
+      }
+
+      function submitAnswer() {
+        var isBlank = (state.answerStr === '');
+        var userVal = isBlank ? null : parseInt(state.answerStr, 10);
+        var isCorrect = (!isBlank && userVal === state.expectedSum);
+
+        el.screenResult.style.backgroundColor = isCorrect ? 'var(--correct-bg)' : 'var(--wrong-bg)';
+        el.resultVerdictTitle.textContent = isCorrect ? '正解です' : '不正解です';
+
+        var uRaw = isBlank ? '' : String(userVal);
+        var cRaw = String(state.expectedSum);
+        var maxDigits = Math.max(uRaw.length, cRaw.length);
+        el.resultUserAnswer.textContent = isBlank ? '' : formatWithCommas(uRaw);
+        el.resultCorrectAnswer.textContent = formatWithCommas(cRaw);
+        applyAnswerTextSizing(el.resultUserAnswer, maxDigits);
+        applyAnswerTextSizing(el.resultCorrectAnswer, maxDigits);
+
+        el.resultTimingNote.textContent = state.lastSettingDesc + ' / 実測合計 ' + state.lastMeasuredSec + '秒';
+        state.answerStr = '';
+        showScreen('result');
+      }
+
+      function populateReviewModal() {
+        var seq = state.currentSequence || [], html = '';
+        for (var i = 0; i < seq.length; i++) {
+          html += '<div class="review-row abacus-digits" style="padding:8px 0;text-align:right;font-size:clamp(20px,3.8vh,30px);letter-spacing:0.04em;">' +
+            formatWithCommas(seq[i]) + '</div>';
+        }
+        el.reviewSequenceList.innerHTML = html;
+      }
+
+      el.startFlashBtn.addEventListener('click', function () { enterStartBranch(false); });
+      el.abortFlashBtn.addEventListener('click', function () {
+        clearTimers();
+        playTapClick();
+        el.flashedNumberBox.textContent = '';
+        showScreen('select');
+      });
+      el.replaySameProblemBtn.addEventListener('click', function () { enterStartBranch(true); });
+      el.retrySameDifficultyBtn.addEventListener('click', function () { enterStartBranch(false); });
+      el.backToSelectBtn.addEventListener('click', function () {
+        clearTimers();
+        playTapClick();
+        showScreen('select');
+      });
+      el.tenkeyContainer.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-key]');
+        if (btn) handleKeyInput(btn.getAttribute('data-key'));
+      });
+
+      var mouthJumpBtns = [el.jumpMouth10Btn, el.jumpMouth15Btn, el.jumpMouth30Btn];
+      for (var mj = 0; mj < mouthJumpBtns.length; mj++) {
+        mouthJumpBtns[mj].addEventListener('click', function (e) {
+          if (!wheelControllers.mouths) return;
+          playTapClick();
+          wheelControllers.mouths.animateToValue(parseInt(e.currentTarget.getAttribute('data-mouth-jump'), 10));
+        });
+      }
+
+      el.openReviewModalBtn.addEventListener('click', function () {
+        playTapClick();
+        populateReviewModal();
+        el.reviewModal.classList.remove('hidden');
+        el.reviewSequenceList.scrollTop = 0;
+      });
+      el.closeReviewModalBtn.addEventListener('click', function () {
+        playTapClick();
+        closeReviewModal();
+      });
+      el.reviewModal.addEventListener('click', function (e) {
+        if (e.target === el.reviewModal) { playTapClick(); closeReviewModal(); }
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (!el.reviewModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') { e.preventDefault(); playTapClick(); closeReviewModal(); }
+          return;
+        }
+        if (state.phase === 'select') {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enterStartBranch(false); }
+          return;
+        }
+        if ((state.phase === 'countdown' || state.phase === 'flashing') && e.key === 'Escape') {
+          e.preventDefault();
+          el.abortFlashBtn.click();
+          return;
+        }
+        if (state.phase === 'input') {
+          if (/^[0-9]$/.test(e.key)) { e.preventDefault(); handleKeyInput(e.key); }
+          else if (e.key === 'Backspace') { e.preventDefault(); handleKeyInput('BACK'); }
+          else if (e.key === 'Delete' || e.key === 'Escape') { e.preventDefault(); handleKeyInput('CLEAR'); }
+          else if (e.key === 'Enter') { e.preventDefault(); handleKeyInput('SUBMIT'); }
+          return;
+        }
+        if (state.phase === 'result') {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enterStartBranch(false); }
+          else if (e.key === 'Escape') { e.preventDefault(); el.backToSelectBtn.click(); }
+        }
+      });
+
+      initWheels();
+      showScreen('select');
+    })();
+  </script>
+</body>
+</html>
