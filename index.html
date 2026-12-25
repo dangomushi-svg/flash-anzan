@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="フラッシュ暗算" />
-  <meta name="robots" content="noindex, nofollow" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>フラッシュ暗算</title>
   <script id="embeddedAbacusFont">
     (function () {
@@ -179,6 +179,8 @@
       white-space: nowrap;
       text-align: center;
       padding: 0 0.08em 0.05em 0.06em;
+      will-change: opacity;
+      transform: translateZ(0);
     }
 
     .select-main {
@@ -620,7 +622,10 @@
         lastSettingDesc: '設定合計 3.00秒',
         lastMeasuredSec: '3.000',
         rafId: null,
-        timerIds: []
+        timerIds: [],
+        measuredFrameMs: 1000 / 60,
+        activeAudioGain: null,
+        activeAudioNodes: []
       };
 
       // Audio Engine (参考動画の実測波形: 開始前 1024Hz 504ms×2 / 数字ごと 512.8Hz+1538.4Hz 64ms)
@@ -636,54 +641,83 @@
         return audioCtx;
       }
 
-      function playCountdownCueBeep() {
-        var ctx = ensureAudio();
-        if (!ctx) return;
+      function stopScheduledAudio() {
         try {
-          var now = ctx.currentTime, dur = 0.504;
+          if (state.activeAudioGain && audioCtx) {
+            var t = audioCtx.currentTime;
+            state.activeAudioGain.gain.cancelScheduledValues(t);
+            state.activeAudioGain.gain.setValueAtTime(0, t);
+            state.activeAudioGain.disconnect();
+          }
+        } catch (err) {}
+        state.activeAudioGain = null;
+        while (state.activeAudioNodes.length > 0) {
+          var node = state.activeAudioNodes.pop();
+          try { node.stop(); } catch (err) {}
+          try { node.disconnect(); } catch (err) {}
+        }
+      }
+
+      function createRunAudioBus() {
+        stopScheduledAudio();
+        var ctx = ensureAudio();
+        if (!ctx) return null;
+        try {
+          var bus = ctx.createGain();
+          bus.gain.setValueAtTime(1, ctx.currentTime);
+          bus.connect(ctx.destination);
+          state.activeAudioGain = bus;
+          return { ctx: ctx, bus: bus };
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function scheduleCountdownCueBeepAt(ctx, dest, whenSec) {
+        if (!ctx || !dest) return;
+        try {
+          var startT = Math.max(ctx.currentTime, whenSec);
+          var dur = 0.504;
           var osc = ctx.createOscillator(), gain = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(1024, now);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(0.24, now + 0.004);
-          gain.gain.setValueAtTime(0.24, now + dur - 0.006);
-          gain.gain.linearRampToValueAtTime(0.0001, now + dur);
+          osc.frequency.setValueAtTime(1024, startT);
+          gain.gain.setValueAtTime(0.0001, startT);
+          gain.gain.linearRampToValueAtTime(0.24, startT + 0.004);
+          gain.gain.setValueAtTime(0.24, startT + dur - 0.006);
+          gain.gain.linearRampToValueAtTime(0.0001, startT + dur);
           osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + dur + 0.008);
+          gain.connect(dest);
+          osc.start(startT);
+          osc.stop(startT + dur + 0.008);
+          state.activeAudioNodes.push(osc);
         } catch (err) {}
       }
 
-      var lastFlashPopMs = 0;
-      function playFlashNumberPop(pitchMs) {
-        var nowPerf = performance.now();
-        if (nowPerf - lastFlashPopMs < 18) return;
-        lastFlashPopMs = nowPerf;
-        var ctx = ensureAudio();
-        if (!ctx) return;
+      function scheduleFlashNumberPopAt(ctx, dest, whenSec, pitchMs) {
+        if (!ctx || !dest) return;
         try {
-          var now = ctx.currentTime;
+          var startT = Math.max(ctx.currentTime, whenSec);
           var dur = pitchMs ? Math.min(0.064, Math.max(0.024, (pitchMs * 0.72) / 1000)) : 0.064;
           var osc1 = ctx.createOscillator(), osc3 = ctx.createOscillator();
           var g3 = ctx.createGain(), master = ctx.createGain();
           osc1.type = 'sine';
-          osc1.frequency.setValueAtTime(512.8, now);
+          osc1.frequency.setValueAtTime(512.8, startT);
           osc3.type = 'sine';
-          osc3.frequency.setValueAtTime(1538.4, now);
-          g3.gain.setValueAtTime(0.143, now);
-          master.gain.setValueAtTime(0.0001, now);
-          master.gain.linearRampToValueAtTime(0.23, now + 0.0025);
-          master.gain.setValueAtTime(0.23, now + dur - 0.004);
-          master.gain.linearRampToValueAtTime(0.0001, now + dur);
+          osc3.frequency.setValueAtTime(1538.4, startT);
+          g3.gain.setValueAtTime(0.143, startT);
+          master.gain.setValueAtTime(0.0001, startT);
+          master.gain.linearRampToValueAtTime(0.23, startT + 0.0025);
+          master.gain.setValueAtTime(0.23, startT + dur - 0.004);
+          master.gain.linearRampToValueAtTime(0.0001, startT + dur);
           osc1.connect(master);
           osc3.connect(g3);
           g3.connect(master);
-          master.connect(ctx.destination);
-          osc1.start(now);
-          osc3.start(now);
-          osc1.stop(now + dur + 0.006);
-          osc3.stop(now + dur + 0.006);
+          master.connect(dest);
+          osc1.start(startT);
+          osc3.start(startT);
+          osc1.stop(startT + dur + 0.006);
+          osc3.stop(startT + dur + 0.006);
+          state.activeAudioNodes.push(osc1, osc3);
         } catch (err) {}
       }
 
@@ -1395,141 +1429,90 @@
               foundRow = candRow; foundVal = valH; break;
             }
             if (!foundRow) return null;
-            gridHigh.push(foundRow); seqHigh.push(foundVal); usedHigh[foundVal] = true;
+            gridHigh.push(foundRow); seqHigh.push(foundVal); usedHigh[valH] = true;
           }
           return { grid: gridHigh, seq: seqHigh };
         }
 
-        var totalSlots = digits * mouths, baseCount = Math.floor(totalSlots / 10), rem = totalSlots % 10;
-        var totalCounts = [baseCount, baseCount, baseCount, baseCount, baseCount, baseCount, baseCount, baseCount, baseCount, baseCount];
-        var extraOrder = shuffleArray([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
-        for (var e = 0; e < rem; e++) totalCounts[extraOrder[e]]++;
+        // 宮本式公式出題の実測特性に合わせた生成:
+        // ・同一数字内重複なし / 縦の同位連続なし / 先頭0なし / 同一数値重複なし(2桁50口超を除く)
+        // ・全体0〜9の出現回数は少出現優先の緩やかな均等化(揺らぎ±1〜2回、位別には固定しない)
+        // ・直前の口と別桁で同じ数字が被りにくい傾向(斜め重複は完全禁止せず自然に残す)
+        var totalSlots = digits * mouths;
+        var maxSpread = totalSlots < 40 ? 2 : 3;
+        var allowDupNum = (digits === 2 && mouths > 40);
+        var counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        var grid = [], seq = [], usedNums = {};
 
-        var colPools = [];
-        for (var c = 0; c < digits; c++) colPools.push([]);
-
-        var remCounts = totalCounts.slice(), leadOrder = shuffleArray([1, 2, 3, 4, 5, 6, 7, 8, 9]), leadNeed = mouths;
-        while (leadNeed > 0) {
-          var progressed = false;
-          for (var li = 0; li < leadOrder.length && leadNeed > 0; li++) {
-            var ld = leadOrder[li];
-            if (remCounts[ld] > 0) { colPools[0].push(ld); remCounts[ld]--; leadNeed--; progressed = true; }
-          }
-          if (!progressed) return null;
-        }
-
-        var lowerBag = [];
-        for (var dig = 0; dig < 10; dig++) for (var k = 0; k < remCounts[dig]; k++) lowerBag.push(dig);
-        shuffleArray(lowerBag);
-        for (var bi = 0; bi < lowerBag.length; bi++) colPools[1 + (bi % (digits - 1))].push(lowerBag[bi]);
-        for (var cp = 0; cp < digits; cp++) shuffleArray(colPools[cp]);
-
-        var grid = [];
         for (var r = 0; r < mouths; r++) {
-          var row = [];
-          for (var col = 0; col < digits; col++) row.push(colPools[col][r]);
-          grid.push(row);
-        }
+          var prev = r > 0 ? grid[r - 1] : null;
+          var prevMask = 0;
+          if (prev) {
+            for (var pm = 0; pm < digits; pm++) prevMask |= (1 << prev[pm]);
+          }
+          var foundRow = null, foundVal = 0;
 
-        for (var pass = 0; pass < 40; pass++) {
-          var conflict = false;
-          for (var r1 = 0; r1 < mouths; r1++) {
-            for (var c1 = 0; c1 < digits; c1++) {
-              var dup = false;
-              for (var c2 = 0; c2 < c1; c2++) if (grid[r1][c1] === grid[r1][c2]) { dup = true; break; }
-              if (!dup) continue;
-              conflict = true;
-              var fixed = false, startR = Math.floor(Math.random() * mouths);
-              for (var off = 0; off < mouths; off++) {
-                var r2 = (startR + off) % mouths;
-                if (r2 === r1 || grid[r1][c1] === grid[r2][c1]) continue;
-                var v1 = grid[r1][c1], v2 = grid[r2][c1], ok = true;
-                for (var ck = 0; ck < digits; ck++) {
-                  if (ck !== c1 && (grid[r1][ck] === v2 || grid[r2][ck] === v1)) { ok = false; break; }
-                }
-                if (ok) { grid[r1][c1] = v2; grid[r2][c1] = v1; fixed = true; break; }
+          for (var tries = 0; tries < 36; tries++) {
+            var row = [], rowMask = 0, ok = true;
+            var minC = counts[0];
+            for (var mc = 1; mc < 10; mc++) if (counts[mc] < minC) minC = counts[mc];
+
+            for (var c = 0; c < digits; c++) {
+              var cands = [], weights = [], sumW = 0;
+              for (var d = 0; d < 10; d++) {
+                if (c === 0 && d === 0) continue;
+                if (rowMask & (1 << d)) continue;
+                if (prev && prev[c] === d) continue;
+                var diff = counts[d] - minC;
+                var w = diff === 0 ? 12.0 : (diff === 1 ? 2.8 : (diff === 2 ? 0.45 : 0.04));
+                if (prevMask & (1 << d)) w *= 0.82;
+                cands.push(d);
+                weights.push(w);
+                sumW += w;
               }
-              if (!fixed) {
-                var rr = Math.floor(Math.random() * mouths), tv = grid[r1][c1];
-                grid[r1][c1] = grid[rr][c1]; grid[rr][c1] = tv;
+              if (cands.length === 0) { ok = false; break; }
+              var pick = Math.random() * sumW, acc = 0, chosen = cands[cands.length - 1];
+              for (var wi = 0; wi < cands.length; wi++) {
+                acc += weights[wi];
+                if (pick <= acc) { chosen = cands[wi]; break; }
               }
+              row.push(chosen);
+              rowMask |= (1 << chosen);
             }
-          }
-          if (!conflict) break;
-        }
+            if (!ok) continue;
 
-        for (var vr = 0; vr < mouths; vr++) {
-          for (var vc1 = 0; vc1 < digits; vc1++) {
-            for (var vc2 = vc1 + 1; vc2 < digits; vc2++) if (grid[vr][vc1] === grid[vr][vc2]) return null;
-          }
-        }
+            var val = rowToNumber(row);
+            if (!allowDupNum && usedNums[val]) continue;
 
-        if (!(digits === 2 && mouths > 40)) {
-          var numCounts = {};
-          for (var nc = 0; nc < mouths; nc++) {
-            var vi = rowToNumber(grid[nc]);
-            numCounts[vi] = (numCounts[vi] || 0) + 1;
-          }
-          for (var dPass = 0; dPass < 40; dPass++) {
-            var dupFound = false;
-            for (var dr = 0; dr < mouths; dr++) {
-              var nv = rowToNumber(grid[dr]);
-              if (numCounts[nv] <= 1) continue;
-              dupFound = true;
-              var resolved = false, colOrder = [];
-              for (var cc = 0; cc < digits; cc++) colOrder.push(cc);
-              shuffleArray(colOrder);
-              for (var ci = 0; ci < colOrder.length && !resolved; ci++) {
-                var sc = colOrder[ci], startSw = Math.floor(Math.random() * mouths);
-                for (var so = 0; so < mouths; so++) {
-                  var dr2 = (startSw + so) % mouths;
-                  if (dr2 === dr || grid[dr][sc] === grid[dr2][sc]) continue;
-                  var a = grid[dr][sc], b = grid[dr2][sc], okSw = true;
-                  for (var chk = 0; chk < digits; chk++) {
-                    if (chk !== sc && (grid[dr][chk] === b || grid[dr2][chk] === a)) { okSw = false; break; }
-                  }
-                  if (!okSw) continue;
-                  var oldV2 = rowToNumber(grid[dr2]);
-                  grid[dr][sc] = b; grid[dr2][sc] = a;
-                  var n1 = rowToNumber(grid[dr]), n2 = rowToNumber(grid[dr2]);
-                  if (n1 !== n2 && !numCounts[n1] && !numCounts[n2]) {
-                    numCounts[nv]--; numCounts[oldV2]--; numCounts[n1] = 1; numCounts[n2] = 1;
-                    resolved = true; break;
-                  }
-                  grid[dr][sc] = a; grid[dr2][sc] = b;
-                }
-              }
-              if (!resolved) return null;
+            var simMin = 1e9, simMax = -1;
+            for (var sc = 0; sc < 10; sc++) {
+              var sv = counts[sc] + ((rowMask & (1 << sc)) ? 1 : 0);
+              if (sv < simMin) simMin = sv;
+              if (sv > simMax) simMax = sv;
             }
-            if (!dupFound) break;
+            if (simMax - simMin > maxSpread + 1) continue;
+
+            foundRow = row;
+            foundVal = val;
+            break;
           }
+
+          if (!foundRow) return null;
+          grid.push(foundRow);
+          seq.push(foundVal);
+          usedNums[foundVal] = true;
+          for (var uc = 0; uc < digits; uc++) counts[foundRow[uc]]++;
         }
 
-        var remaining = shuffleArray(grid.slice());
-        var ordered = [remaining.pop()];
-        while (remaining.length > 0) {
-          var prevRow = ordered[ordered.length - 1], pickIdx = -1;
-          for (var ri = 0; ri < remaining.length; ri++) {
-            if (!rowsHaveAdjacentDup(prevRow, remaining[ri], digits)) { pickIdx = ri; break; }
-          }
-          if (pickIdx !== -1) {
-            ordered.push(remaining.splice(pickIdx, 1)[0]);
-          } else {
-            var orphan = remaining.pop(), inserted = false;
-            for (var ins = 0; ins <= ordered.length; ins++) {
-              var okL = (ins === 0) || !rowsHaveAdjacentDup(ordered[ins - 1], orphan, digits);
-              var okR = (ins === ordered.length) || !rowsHaveAdjacentDup(orphan, ordered[ins], digits);
-              if (okL && okR) { ordered.splice(ins, 0, orphan); inserted = true; break; }
-            }
-            if (!inserted) return null;
-          }
+        var finMin = counts[0], finMax = counts[0];
+        for (var fc = 1; fc < 10; fc++) {
+          if (counts[fc] < finMin) finMin = counts[fc];
+          if (counts[fc] > finMax) finMax = counts[fc];
         }
+        if (finMax - finMin > maxSpread) return null;
 
-        var seq = [];
-        for (var sr = 0; sr < ordered.length; sr++) seq.push(rowToNumber(ordered[sr]));
-        return { grid: ordered, seq: seq };
+        return { grid: grid, seq: seq };
       }
-
       function generateCompetitiveProblem(digits, mouths) {
         var b = getConstraintBounds(digits, mouths);
         var bestFallback = null, bestPenalty = 1e9;
@@ -1592,8 +1575,8 @@
         var sizeMap = {
           2: 'min(70vh, 70vw)',
           3: 'min(70vh, 49vw)',
-          4: 'min(70vh, 35vw)',
-          5: 'min(70vh, 28.8vw)',
+          4: 'min(62vh, 31vw)',
+          5: 'min(58vh, 25.8vw)',
           6: 'min(70vh, 24.5vw)',
           7: 'min(70vh, 20.4vw)',
           8: 'min(70vh, 18.1vw)',
@@ -1614,6 +1597,19 @@
       function clearTimers() {
         if (state.rafId !== null) { cancelAnimationFrame(state.rafId); state.rafId = null; }
         while (state.timerIds.length > 0) clearTimeout(state.timerIds.pop());
+        stopScheduledAudio();
+      }
+
+      function estimateDisplayFrameMs(deltas) {
+        if (!deltas || deltas.length < 10) return state.measuredFrameMs || (1000 / 60);
+        var sorted = deltas.slice().sort(function (a, b) { return a - b; });
+        var median = sorted[Math.floor(sorted.length / 2)];
+        var stdRates = [60, 75, 90, 120, 144];
+        for (var i = 0; i < stdRates.length; i++) {
+          var stdMs = 1000 / stdRates[i];
+          if (Math.abs(median - stdMs) / stdMs <= 0.045) return stdMs;
+        }
+        return Math.max(4, Math.min(34, median));
       }
 
       function closeReviewModal() {
@@ -1674,70 +1670,151 @@
         }
         state.answerStr = '';
 
-        el.flashedNumberBox.textContent = '';
+        var formattedSeq = state.currentSequence.map(formatWithCommas);
+        el.flashedNumberBox.style.opacity = '0';
+        el.flashedNumberBox.textContent = formattedSeq[0] || '';
         applyFullScreenFlashFontSize(lockedDigits);
         showScreen('countdown');
 
-        var runConfig = { totalDurationMs: totalDurationMs, pitchMs: pitchMs, onMs: onMs };
-        state.timerIds.push(
-          setTimeout(playCountdownCueBeep, 260),
-          setTimeout(playCountdownCueBeep, 1116),
-          setTimeout(function () { runFlashSequence(runConfig); }, 1946)
-        );
+        var audioBus = createRunAudioBus();
+        var countdownStartPerf = performance.now();
+        if (audioBus) {
+          var baseAudioTime = audioBus.ctx.currentTime + 0.015;
+          scheduleCountdownCueBeepAt(audioBus.ctx, audioBus.bus, baseAudioTime + 0.260);
+          scheduleCountdownCueBeepAt(audioBus.ctx, audioBus.bus, baseAudioTime + 1.116);
+        }
+
+        var runConfig = {
+          totalDurationMs: totalDurationMs,
+          pitchMs: pitchMs,
+          onMs: onMs,
+          formattedSeq: formattedSeq,
+          audioBus: audioBus
+        };
+
+        // カウントダウン中の約1.95秒を使って画面の実際のフレーム間隔(60Hz/120Hz等)を計測
+        var frameDeltas = [];
+        var prevRafTs = null;
+        var countdownStarted = false;
+
+        function countdownTick(now) {
+          if (countdownStarted || state.phase !== 'countdown') return;
+          if (prevRafTs !== null) {
+            var dt = now - prevRafTs;
+            if (dt >= 3.5 && dt <= 40) frameDeltas.push(dt);
+          }
+          prevRafTs = now;
+
+          var elapsedPerf = performance.now() - countdownStartPerf;
+          var estFrameMs = state.measuredFrameMs || (1000 / 60);
+          if (elapsedPerf >= 1946 + 15 - estFrameMs * 0.5) {
+            countdownStarted = true;
+            state.measuredFrameMs = estimateDisplayFrameMs(frameDeltas);
+            runFlashSequence(runConfig, now);
+            return;
+          }
+          state.rafId = requestAnimationFrame(countdownTick);
+        }
+
+        state.rafId = requestAnimationFrame(countdownTick);
       }
 
-      function runFlashSequence(runConfig) {
+      function runFlashSequence(runConfig, startRafTs) {
         showScreen('flashing');
-        var seq = state.currentSequence, totalMouths = seq.length;
+        var formattedSeq = runConfig.formattedSeq;
+        var totalMouths = formattedSeq.length;
+        var frameMs = state.measuredFrameMs || (1000 / 60);
 
-        state.rafId = requestAnimationFrame(function () {
-          var finished = false, t0 = performance.now();
-          var currentlyShown = formatWithCommas(seq[0]);
-          el.flashedNumberBox.textContent = currentlyShown;
-          playFlashNumberPop(runConfig.pitchMs);
+        // 設定秒数どおりの細かい速度調整を保つため整数フレーム丸めは行わず、
+        // 半フレーム補正付きの高精度時刻管理で画面更新と音声を同期させる
+        var effectivePitchMs = runConfig.pitchMs;
+        var effectiveOnMs = runConfig.onMs;
+        var effectiveTotalDurationMs = runConfig.totalDurationMs;
 
-          var lastShownMouthIdx = 0, lastSoundIdx = 0, sawBlank = false;
+        var finished = false;
+        var t0 = startRafTs;
+        var isVisible = true;
+        var loadedIdx = 0;
+        el.flashedNumberBox.textContent = formattedSeq[0];
+        el.flashedNumberBox.style.opacity = '1';
 
-          function finishAtExactEnd() {
-            if (finished) return;
-            finished = true;
-            state.lastMeasuredSec = ((performance.now() - t0) / 1000).toFixed(3);
-            if (state.rafId !== null) { cancelAnimationFrame(state.rafId); state.rafId = null; }
-            el.flashedNumberBox.textContent = '';
-            state.timerIds.push(setTimeout(function () {
-              state.answerStr = '';
-              el.answerDisplay.textContent = '';
-              applyAnswerTextSizing(el.answerDisplay, 0);
-              showScreen('input');
-            }, 95));
+        // 効果音はWeb Audioのハードウェア時計で先読み予約（描画の揺らぎから完全独立）
+        var audioBus = runConfig.audioBus;
+        var audioT0 = (audioBus && audioBus.ctx) ? (audioBus.ctx.currentTime + 0.004) : 0;
+        var pitchSec = effectivePitchMs / 1000;
+        var nextAudioIdx = 0;
+
+        function scheduleAudioAhead(elapsedSec) {
+          if (!audioBus || !audioBus.ctx || !audioBus.bus) return;
+          while (nextAudioIdx < totalMouths && nextAudioIdx * pitchSec <= elapsedSec + 0.35) {
+            scheduleFlashNumberPopAt(
+              audioBus.ctx,
+              audioBus.bus,
+              audioT0 + nextAudioIdx * pitchSec,
+              effectivePitchMs
+            );
+            nextAudioIdx++;
           }
+        }
+        scheduleAudioAhead(0);
 
-          state.timerIds.push(setTimeout(finishAtExactEnd, runConfig.totalDurationMs));
+        function finishAtExactEnd(endTs) {
+          if (finished) return;
+          finished = true;
+          var measuredMs = (typeof endTs === 'number' && endTs >= t0) ? (endTs - t0) : effectiveTotalDurationMs;
+          state.lastMeasuredSec = (measuredMs / 1000).toFixed(3);
+          if (state.rafId !== null) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+          el.flashedNumberBox.style.opacity = '0';
+          el.flashedNumberBox.textContent = '';
+          state.timerIds.push(setTimeout(function () {
+            state.answerStr = '';
+            el.answerDisplay.textContent = '';
+            applyAnswerTextSizing(el.answerDisplay, 0);
+            showScreen('input');
+          }, 95));
+        }
 
-          function tick() {
-            if (finished) return;
-            var elapsed = performance.now() - t0;
-            if (elapsed >= runConfig.totalDurationMs) { finishAtExactEnd(); return; }
+        // バックグラウンド移行時などの保険タイマー（通常はrAF側で正確に終了）
+        state.timerIds.push(setTimeout(function () {
+          finishAtExactEnd(t0 + effectiveTotalDurationMs);
+        }, Math.ceil(effectiveTotalDurationMs + 140)));
 
-            var idx = Math.min(totalMouths - 1, Math.floor(elapsed / runConfig.pitchMs));
-            var withinCycle = elapsed - idx * runConfig.pitchMs;
-            var isOn = (idx === totalMouths - 1) ? true : (withinCycle < runConfig.onMs);
-            if (isOn && idx > lastShownMouthIdx && !sawBlank) isOn = false;
+        function tick(now) {
+          if (finished) return;
+          var elapsed = now - t0;
+          scheduleAudioAhead(elapsed / 1000);
 
-            if (!isOn) {
-              sawBlank = true;
-              if (currentlyShown !== '') { currentlyShown = ''; el.flashedNumberBox.textContent = ''; }
-            } else {
-              var nextStr = formatWithCommas(seq[idx]);
-              if (idx > lastShownMouthIdx) { lastShownMouthIdx = idx; sawBlank = false; }
-              if (idx > lastSoundIdx) { lastSoundIdx = idx; playFlashNumberPop(runConfig.pitchMs); }
-              if (currentlyShown !== nextStr) { currentlyShown = nextStr; el.flashedNumberBox.textContent = nextStr; }
+          var sampled = elapsed + frameMs * 0.5;
+          if (sampled >= effectiveTotalDurationMs) { finishAtExactEnd(now); return; }
+          var idx = Math.min(totalMouths - 1, Math.floor(sampled / effectivePitchMs));
+          var withinCycle = sampled - idx * effectivePitchMs;
+          var isOn = (idx === totalMouths - 1) ? true : (withinCycle < effectiveOnMs);
+
+          if (!isOn) {
+            if (isVisible) {
+              el.flashedNumberBox.style.opacity = '0';
+              isVisible = false;
             }
-            state.rafId = requestAnimationFrame(tick);
+            // 暗転中に次の数字を先に流し込んでおき、明転時はopacity切替だけで描画
+            var preloadIdx = Math.min(totalMouths - 1, idx + 1);
+            if (loadedIdx !== preloadIdx) {
+              el.flashedNumberBox.textContent = formattedSeq[preloadIdx];
+              loadedIdx = preloadIdx;
+            }
+          } else {
+            if (loadedIdx !== idx) {
+              el.flashedNumberBox.textContent = formattedSeq[idx];
+              loadedIdx = idx;
+            }
+            if (!isVisible) {
+              el.flashedNumberBox.style.opacity = '1';
+              isVisible = true;
+            }
           }
-
           state.rafId = requestAnimationFrame(tick);
-        });
+        }
+
+        state.rafId = requestAnimationFrame(tick);
       }
 
       function handleKeyInput(key) {
@@ -1787,6 +1864,7 @@
       el.abortFlashBtn.addEventListener('click', function () {
         clearTimers();
         playTapClick();
+        el.flashedNumberBox.style.opacity = '0';
         el.flashedNumberBox.textContent = '';
         showScreen('select');
       });
